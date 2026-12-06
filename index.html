@@ -1,1001 +1,1077 @@
 <!DOCTYPE html>
-<html lang="gu" class="scroll-smooth">
+<html lang="gu">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>સીમંત સંસ્કાર વિધિ - જાનવી &amp; કૌશિક (Janvi &amp; Kaushik)</title>
-
-  <!-- Google Fonts: Noto Sans Gujarati & Plus Jakarta Sans -->
+  <title>સીમંત સંસ્કાર વિધિ — જાનવી &amp; કૌશિક | Simant Sanskar Vidhi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            gujarati: ['"Noto Sans Gujarati"', 'sans-serif'],
-            sans: ['"Plus Jakarta Sans"', '"Noto Sans Gujarati"', 'sans-serif'],
-          },
-          colors: {
-            lavender: {
-              50: '#FAF8FC',
-              100: '#F2EAF8',
-              200: '#E5D6F2',
-              300: '#D2B8E8',
-              400: '#B58ED6',
-              500: '#8F5EB8',
-              700: '#5D3277',
-              800: '#492261',
-              900: '#35144A',
-              950: '#210A30',
-            },
-            gold: {
-              300: '#F8E3A8',
-              400: '#F3D58D',
-              500: '#E4BE68',
-            }
-          },
-          boxShadow: {
-            'soft': '0 10px 30px -5px rgba(93, 50, 119, 0.08)',
-            'card': '0 8px 24px -4px rgba(93, 50, 119, 0.07)',
-            'pill': '0 6px 20px -2px rgba(93, 50, 119, 0.12)',
-          },
-          animation: {
-            'float': 'float 4.5s ease-in-out infinite',
-            'float-delayed': 'float 5s ease-in-out 1.5s infinite',
-            'pulse-soft': 'pulseSoft 3s ease-in-out infinite',
-            'sway': 'sway 6s ease-in-out infinite',
-          },
-          keyframes: {
-            float: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-7px)' },
-            },
-            pulseSoft: {
-              '0%, 100%': { opacity: '0.65', transform: 'scale(1)' },
-              '50%': { opacity: '1', transform: 'scale(1.12)' },
-            },
-            sway: {
-              '0%, 100%': { transform: 'rotate(-1deg)' },
-              '50%': { transform: 'rotate(1deg)' },
-            }
-          }
-        }
-      }
-    };
-  </script>
-
   <style>
+    :root {
+      --bg-lavender-soft: #f4eefb;
+      --bg-lavender-mid: #ece2f8;
+      --bg-white: #ffffff;
+      --royal-purple: #4b2574;
+      --royal-purple-dark: #331652;
+      --royal-purple-deep: #240e3c;
+      --accent-gold: #f0cf85;
+      --text-dark: #221633;
+      --text-muted: #5d4f73;
+      --card-border: #e5d8f5;
+      --shadow-soft: 0 12px 32px rgba(75, 37, 116, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
-      background-color: #FAF8FC;
-      color: #5D3277;
+      background-color: #1c102b;
+      color: var(--text-dark);
+      line-height: 1.65;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .invitation-shell {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg-white);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
       overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
+      position: relative;
     }
 
-    /* Subtle reveal animation on scroll */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
+    /* Top Edit Trigger */
+    .edit-fab {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 60;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(75, 37, 116, 0.22);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--royal-purple);
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(34, 22, 51, 0.14);
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    /* Royal Footer Gradient */
-    .royal-footer-bg {
-      background: radial-gradient(circle at 50% 15%, #512570 0%, #3A1654 55%, #230A36 100%);
+    .edit-fab:hover {
+      transform: scale(1.06);
+      background: #ffffff;
     }
 
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(180deg, #f5effc 0%, #ebe0f8 100%);
+      padding: 0 20px 36px;
+      text-align: center;
+      position: relative;
     }
-    ::-webkit-scrollbar-track {
-      background: #F2EAF8;
+
+    .bunting-wrap {
+      width: calc(100% + 40px);
+      margin-left: -20px;
+      margin-bottom: 10px;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #C5A6DE;
+
+    .invocation-top {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--royal-purple);
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+    }
+
+    .pitrukrupa-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--royal-purple-dark);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--card-border);
+      padding: 3px 12px;
       border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .main-title-gu {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--royal-purple);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .main-title-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .hero-subtext {
+      font-size: 14.5px;
+      color: var(--text-dark);
+      max-width: 390px;
+      margin: 0 auto 18px;
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-white);
+      color: var(--royal-purple);
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(75, 37, 116, 0.1);
+      border: 1px solid var(--card-border);
+      margin-bottom: 22px;
+    }
+
+    .hero-illustration-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 4px auto 12px;
+      position: relative;
+    }
+
+    .scroll-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* Section Styling */
+    .section-block {
+      padding: 36px 22px;
+      background: var(--bg-white);
+      text-align: center;
+    }
+
+    .section-block.lavender-bg {
+      background: linear-gradient(180deg, #f6f0fd 0%, #efe5fb 100%);
+    }
+
+    .eyebrow-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--royal-purple);
+      opacity: 0.78;
+      margin-bottom: 6px;
+    }
+
+    .section-heading-gu {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--royal-purple);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .section-desc-gu {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 400px;
+      margin: 0 auto 20px;
+    }
+
+    /* Parents Card */
+    .parents-card {
+      background: linear-gradient(180deg, #fbf8ff 0%, #f3ebfc 100%);
+      border: 1.5px solid var(--card-border);
+      border-radius: 22px;
+      padding: 24px 18px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      margin: 14px auto 22px;
+    }
+
+    .corner-flower {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      opacity: 0.55;
+    }
+
+    .corner-flower.tl { top: 12px; left: 12px; }
+    .corner-flower.br { bottom: 12px; right: 12px; }
+
+    .parents-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .parent-name-gu {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--royal-purple);
+      line-height: 1.3;
+    }
+
+    .parent-name-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .and-word {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--royal-purple);
+      margin: 6px 0;
+    }
+
+    .welcome-note-gu {
+      margin-top: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    /* Decorative Icons Strip */
+    .motif-strip {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 8px 6px 0;
+      opacity: 0.85;
+    }
+
+    /* Event Details Cards */
+    .detail-card {
+      background: var(--bg-white);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(75, 37, 116, 0.05);
+    }
+
+    .detail-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #f4ecfd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 20px;
+    }
+
+    .detail-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--royal-purple);
+      margin-bottom: 2px;
+    }
+
+    .detail-value-gu {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.35;
+    }
+
+    .detail-value-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .address-box {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-top: 6px;
+      margin-bottom: 18px;
+    }
+
+    .address-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--royal-purple);
+      margin-bottom: 4px;
+    }
+
+    .address-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .action-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn-primary-purple {
+      background: var(--royal-purple);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(75, 37, 116, 0.22);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary-purple:hover {
+      background: var(--royal-purple-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-purple {
+      background: #ffffff;
+      color: var(--royal-purple);
+      border: 1.5px solid var(--royal-purple);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-outline-purple:hover {
+      background: #f6effe;
+      transform: translateY(-1px);
+    }
+
+    /* Blessings & Family Section */
+    .blessing-card {
+      background: #fdfaff;
+      border: 1.5px solid var(--card-border);
+      border-radius: 20px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 18px;
+    }
+
+    .family-group {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed #dcc8f5;
+      text-align: center;
+    }
+
+    .family-group-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--royal-purple);
+      margin-bottom: 8px;
+    }
+
+    .family-member-item {
+      margin-bottom: 8px;
+    }
+
+    .family-name-gu {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .family-name-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .great-grandma-box {
+      background: #f6effe;
+      border: 1px solid #d9c2f5;
+      border-radius: 16px;
+      padding: 14px 14px;
+      margin-top: 16px;
+    }
+
+    .little-wishes-box {
+      background: #fff9ec;
+      border: 1px solid #f2dc9b;
+      border-radius: 16px;
+      padding: 14px 14px;
+      margin-top: 14px;
+    }
+
+    .little-wishes-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #7c5300;
+      margin-bottom: 6px;
+    }
+
+    /* Royal Purple Footer */
+    .royal-footer {
+      background: linear-gradient(180deg, #4b2574 0%, #2c1249 100%);
+      color: #ffffff;
+      padding: 36px 22px 28px;
+      text-align: center;
+    }
+
+    .footer-invocation {
+      font-size: 13px;
+      color: var(--accent-gold);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .footer-heading-gu {
+      font-size: 25px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .footer-sub-gu {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 360px;
+      margin: 0 auto 20px;
+    }
+
+    .footer-invite-box {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(240, 207, 133, 0.45);
+      border-radius: 20px;
+      padding: 22px 16px;
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .footer-host-gu {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--accent-gold);
+      margin-top: 8px;
+      line-height: 1.35;
+    }
+
+    .footer-host-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 10px;
+    }
+
+    .footer-event-line {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-top: 6px;
+    }
+
+    .footer-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .btn-gold {
+      background: var(--accent-gold);
+      color: #240e3c;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-ghost-light {
+      background: transparent;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .footer-bottom-note {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.78);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 14px;
+    }
+
+    /* Floating Music Button */
+    .music-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 60;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      background: var(--royal-purple);
+      color: var(--accent-gold);
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(36, 14, 60, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .music-fab.playing {
+      background: var(--accent-gold);
+      color: var(--royal-purple-deep);
+    }
+
+    /* Customizer Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 9, 34, 0.65);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      max-height: 86vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--royal-purple);
+      margin-bottom: 12px;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbb6e8;
+      border-radius: 10px;
+      font-size: 13.5px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 14px;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-lavender-200 selection:text-lavender-800">
+<body>
+  <button class="edit-fab" id="openEditorBtn" title="Edit Details">✏️</button>
 
-  <!-- Main Mobile-First Container -->
-  <div id="top" class="max-w-md mx-auto min-h-screen bg-lavender-50 shadow-2xl relative overflow-hidden">
-
-    <!-- ========================================================= -->
-    <!-- SECTION 1: HERO SECTION (Soft Pastel Lavender Background) -->
-    <!-- ========================================================= -->
-    <header class="relative bg-lavender-100 pt-2 pb-9 px-5 text-center overflow-hidden">
-      <!-- Top Decorative Bunting Flags SVG -->
-      <div class="w-full max-w-[340px] mx-auto mb-3 animate-sway">
-        <svg viewBox="0 0 360 54" class="w-full h-auto overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M10 6 Q180 42 350 6" stroke="#B794D4" stroke-width="1.6" stroke-linecap="round"/>
-          <polygon points="36,12 58,16 44,35" fill="#9E76BE"/>
-          <polygon points="78,19 100,22 87,41" fill="#E3BFD9"/>
-          <polygon points="122,23 144,25 132,44" fill="#9E76BE"/>
-          <polygon points="168,25 192,25 180,45" fill="#E9C7DF"/>
-          <polygon points="216,25 238,23 228,44" fill="#9E76BE"/>
-          <polygon points="260,22 282,19 273,41" fill="#E3BFD9"/>
-          <polygon points="302,16 324,12 316,35" fill="#9E76BE"/>
+  <div class="invitation-shell" id="top">
+    <!-- HERO SECTION -->
+    <header class="hero-section">
+      <div class="bunting-wrap">
+        <svg viewBox="0 0 480 62" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <path d="M-10,8 Q240,46 490,8" fill="none" stroke="#9b79c7" stroke-width="2" />
+          <polygon points="35,14 53,16 42,36" fill="#b799de" />
+          <polygon points="85,20 103,21 93,42" fill="#9572c4" />
+          <polygon points="138,24 156,25 146,46" fill="#c7aee8" />
+          <polygon points="192,27 210,27 201,48" fill="#a886d6" />
+          <polygon points="246,28 264,28 255,49" fill="#8d68be" />
+          <polygon points="300,27 318,27 309,48" fill="#c7aee8" />
+          <polygon points="354,24 372,25 363,46" fill="#a886d6" />
+          <polygon points="406,20 424,19 415,40" fill="#9572c4" />
+          <polygon points="452,14 468,12 459,32" fill="#b799de" />
         </svg>
       </div>
 
-      <!-- Auspicious Religious Invocations -->
-      <p class="text-[11px] sm:text-xs font-semibold tracking-wide text-lavender-700/85 mb-1">
-        || શ્રી મેલડી મા || &nbsp;|| શ્રી ગણેશાય નમઃ || &nbsp;|| શ્રી અંબે મા ||
-      </p>
-      <p class="text-xs font-bold tracking-widest text-lavender-700/75 mb-2">
-        પિતૃકૃપા <span class="font-sans font-medium text-[11px]">(Pitrukrupa)</span>
+      <div class="invocation-top">|| શ્રી મેલડી મા || &nbsp; || શ્રી ગણેશાય નમઃ || &nbsp; || શ્રી અંબે મા ||</div>
+      <div class="pitrukrupa-badge">પિતૃકૃપા • PITRUKRUPA</div>
+
+      <h1 class="main-title-gu">સીમંત સંસ્કાર વિધિ</h1>
+      <div class="main-title-en">Baby Shower Ceremony</div>
+
+      <p class="hero-subtext">
+        નાનકડા મહેમાનના આગમનની ખુશીમાં આપ સહપરિવારને સ્નેહભર્યું આમંત્રણ પાઠવીએ છીએ.
       </p>
 
-      <!-- Great-Grandmothers' Loving Blessings (પરદાદીના આશીર્વાદ) -->
-      <div class="bg-white/65 backdrop-blur-xs border border-lavender-200/80 rounded-2xl py-2.5 px-3.5 max-w-[330px] mx-auto mb-3.5 shadow-soft">
-        <p class="text-[10.5px] font-bold tracking-wider text-lavender-700/70 uppercase mb-1">
-          પરમ પૂજ્ય પરદાદીના આશીર્વાદ <span class="font-sans font-medium">• Great-Grandmothers' Blessings</span>
-        </p>
-        <p class="text-xs font-bold text-lavender-700 leading-snug">
-          શ્રી લાભુબેન રમણીકલાલ સોની &amp; શ્રી યોગિનીબેન જયંતકુમાર સોની
-        </p>
-        <p class="font-sans text-[10.5px] font-medium text-lavender-700/75 mt-0.5">
-          Shri Labhuben Ramniklal Soni &amp; Shri Yoginiben Jayantkumar Soni
-        </p>
+      <div class="date-pill">
+        <span>✦</span>
+        <span id="heroDatePill">રવિવાર, ૧૭ જાન્યુઆરી ૨૦૨૭ • સવારે ૯:૦૦ વાગ્યે થી</span>
+        <span>✦</span>
       </div>
 
-      <!-- Main Title -->
-      <h1 class="text-[34px] sm:text-[38px] font-extrabold text-lavender-700 tracking-tight leading-tight mb-1">
-        સીમંત સંસ્કાર વિધિ
-      </h1>
-      <p class="font-sans text-[11px] font-bold tracking-[0.18em] text-lavender-700/65 uppercase mb-3">
-        A LITTLE MIRACLE IS ON THE WAY • BABY SHOWER CEREMONY
-      </p>
-
-      <!-- Subtitle -->
-      <p class="text-xs sm:text-[13.5px] text-lavender-700/85 leading-relaxed max-w-[300px] mx-auto mb-5 font-medium">
-        નાનકડા મહેમાનના આગમનની ખુશીમાં<br/>
-        આપને સ્નેહભર્યું આમંત્રણ પાઠવીએ છીએ.
-      </p>
-
-      <!-- Date Pill Badge -->
-      <div class="inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-white/95 backdrop-blur-sm px-5 py-2.5 rounded-full shadow-pill border border-white mb-6">
-        <div class="flex items-center gap-2">
-          <span class="text-lavender-700 text-xs">✦</span>
-          <span id="hero-date-text" class="text-[13px] font-bold text-lavender-700 tracking-wide">
-            રવિવાર • ૧૭ જાન્યુઆરી ૨૦૨૭
-          </span>
-          <span class="text-lavender-700 text-xs">✦</span>
-        </div>
-        <span id="hero-date-en" class="font-sans text-[11px] font-semibold text-lavender-700/70">
-          (Sunday, Jan 17, 2027)
-        </span>
+      <!-- Custom Illustration: Blocks, Cradle & Baby Bottle -->
+      <div class="hero-illustration-row">
+        <svg viewBox="0 0 260 135" width="260" height="135" xmlns="http://www.w3.org/2000/svg">
+          <!-- Soft oval backdrop -->
+          <ellipse cx="145" cy="112" rx="88" ry="14" fill="#dfd0f4" />
+          <!-- Baby Blocks on left -->
+          <g transform="translate(22, 30)">
+            <rect x="0" y="14" width="32" height="32" rx="6" fill="#9f7cd1" />
+            <text x="16" y="36" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="16">B</text>
+            <rect x="20" y="34" width="32" height="32" rx="6" fill="#c4a9e8" />
+            <text x="36" y="56" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="16">A</text>
+          </g>
+          <!-- Cradle -->
+          <path d="M95,72 Q145,42 195,72" fill="none" stroke="#855eb8" stroke-width="5" stroke-linecap="round" />
+          <path d="M92,74 L198,74 Q192,106 145,106 Q98,106 92,74 Z" fill="#b898e3" />
+          <path d="M100,82 Q145,96 190,82" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+          <!-- Baby face -->
+          <circle cx="145" cy="64" r="19" fill="#f7c9ad" />
+          <path d="M128,58 Q145,43 162,58 Q154,51 145,51 Q136,51 128,58 Z" fill="#5e3a24" />
+          <path d="M136,63 Q139,60 142,63" fill="none" stroke="#3b2316" stroke-width="2" stroke-linecap="round" />
+          <path d="M148,63 Q151,60 154,63" fill="none" stroke="#3b2316" stroke-width="2" stroke-linecap="round" />
+          <path d="M140,70 Q145,75 150,70" fill="none" stroke="#8f4c3b" stroke-width="2" stroke-linecap="round" />
+          <!-- Feeding Bottle on right -->
+          <g transform="translate(206, 62)">
+            <rect x="4" y="0" width="12" height="8" rx="3" fill="#855eb8" />
+            <rect x="2" y="8" width="16" height="6" rx="2" fill="#d3bceF" />
+            <rect x="2" y="14" width="16" height="28" rx="4" fill="#ffffff" stroke="#855eb8" stroke-width="2" />
+            <rect x="4" y="25" width="12" height="15" rx="2" fill="#dec8fa" />
+          </g>
+        </svg>
       </div>
 
-      <!-- Custom Illustration Stage (Baby Blocks on Left + Mother/Baby Cradle & Bottle) -->
-      <div class="relative w-full max-w-[330px] mx-auto pt-1 pb-4">
-        <!-- Floating Baby Blocks "B" and "A" (Top Left) -->
-        <div class="w-24 h-24 -mb-6 ml-1 animate-float">
-          <svg viewBox="0 0 110 115" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="52" cy="56" r="22" fill="#E2D0F0"/>
-            <circle cx="72" cy="64" r="18" fill="#E9C9DF" opacity="0.85"/>
-            <circle cx="54" cy="76" r="18" fill="#DFC9EE"/>
-            <path d="M38 82 Q35 96 42 106" stroke="#B794D4" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M62 86 Q66 98 60 108" stroke="#D39EC2" stroke-width="1.5" stroke-linecap="round"/>
-            <rect x="16" y="20" width="34" height="34" rx="7" fill="#A682C4"/>
-            <text x="33" y="43" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="18">B</text>
-            <rect x="44" y="42" width="34" height="34" rx="7" fill="#D5A7C9"/>
-            <text x="61" y="65" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="18">A</text>
-          </svg>
-        </div>
-
-        <!-- Center Peaceful Baby / Mother-to-be Cradle & Milk Bottle Illustration -->
-        <div class="w-64 mx-auto animate-float-delayed">
-          <svg viewBox="0 0 280 140" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="140" cy="122" rx="115" ry="14" fill="#E3D2F0"/>
-            <path d="M58 68 L60 73 L65 75 L60 77 L58 82 L56 77 L51 75 L56 73 Z" fill="#FFFFFF" opacity="0.9"/>
-            <path d="M238 112 L240 116 L244 118 L240 120 L238 124 L236 120 L232 118 L236 116 Z" fill="#FFFFFF" opacity="0.9"/>
-            <path d="M74 116 C74 74, 206 74, 206 116" stroke="#B794D4" stroke-width="8" stroke-linecap="round" fill="#E5D4F2"/>
-            <circle cx="140" cy="64" r="24" fill="#E8B89A"/>
-            <path d="M116 62 C116 44, 164 44, 164 62 C158 51, 126 50, 116 62 Z" fill="#8C583A"/>
-            <path d="M127 63 Q132 58 137 63" stroke="#6E3D28" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-            <path d="M143 63 Q148 58 153 63" stroke="#6E3D28" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-            <ellipse cx="125" cy="69" rx="4" ry="2.2" fill="#E38B8B" opacity="0.55"/>
-            <ellipse cx="155" cy="69" rx="4" ry="2.2" fill="#E38B8B" opacity="0.55"/>
-            <path d="M135 73 Q140 77 145 73" stroke="#6E3D28" stroke-width="2" stroke-linecap="round" fill="none"/>
-            <path d="M96 117 C102 88, 178 88, 184 117 Z" fill="#DFB8DA"/>
-            <path d="M108 117 C114 96, 166 96, 172 117 Z" fill="#E8C7E4"/>
-            <g transform="translate(216, 62)">
-              <path d="M10 12 L10 6 C10 3, 18 3, 18 6 L18 12" fill="#E8C4B0" stroke="#9F78C2" stroke-width="1.6"/>
-              <rect x="6" y="12" width="16" height="5" rx="2.5" fill="#D5A6C9" stroke="#9F78C2" stroke-width="1.6"/>
-              <rect x="7" y="17" width="14" height="34" rx="5" fill="#FFFFFF" stroke="#9F78C2" stroke-width="1.8"/>
-              <path d="M8.5 31 L19.5 31 L19.5 46 C19.5 48.5, 17.5 50, 14 50 C10.5 50, 8.5 48.5, 8.5 46 Z" fill="#DFB6DA"/>
-              <line x1="10" y1="24" x2="13" y2="24" stroke="#9F78C2" stroke-width="1.4" stroke-linecap="round"/>
-              <line x1="10" y1="30" x2="14" y2="30" stroke="#9F78C2" stroke-width="1.4" stroke-linecap="round"/>
-              <line x1="10" y1="36" x2="13" y2="36" stroke="#9F78C2" stroke-width="1.4" stroke-linecap="round"/>
-            </g>
-          </svg>
-        </div>
-      </div>
-
-      <!-- Scroll Cue -->
-      <a href="#parents-section" class="inline-block text-[11px] font-medium text-lavender-700/65 hover:text-lavender-700 transition-colors mt-1">
-        નીચે સ્ક્રોલ કરીને આમંત્રણ વાંચો ↓
-      </a>
+      <p class="scroll-hint">નીચે સ્ક્રોલ કરીને આમંત્રણ વાંચો ↓</p>
     </header>
 
+    <!-- PARENTS & WELCOME SECTION -->
+    <section class="section-block">
+      <div class="eyebrow-en">A Little Miracle Is On The Way</div>
+      <h2 class="section-heading-gu">ખુશીઓના આ અવસરે</h2>
 
-    <!-- ========================================================= -->
-    <!-- SECTION 2: COUPLE / PARENTS ANNOUNCEMENT (Off-White BG)   -->
-    <!-- ========================================================= -->
-    <section id="parents-section" class="bg-lavender-50 py-11 px-5 text-center reveal">
-      <p class="font-sans text-[11px] font-semibold tracking-[0.22em] text-lavender-700/60 uppercase mb-2">
-        PARENTS-TO-BE • A LITTLE MIRACLE IS ON THE WAY
+      <p class="section-desc-gu">
+        કુળદેવી માતાજીની કૃપા અને અપાર સ્નેહથી અમારા પરિવારમાં એક નાનકડા મહેમાનના આગમનની ખુશી છવાઈ છે. આ આનંદના પ્રસંગે આપ સહપરિવાર પધારી ભાવિ માતા-પિતાને આશીર્વાદ આપશો તેવી હાર્દિક વિનંતી.
       </p>
 
-      <h2 class="text-2xl sm:text-[26px] font-bold text-lavender-700 mb-3.5">
-        ખુશીઓના આ અવસરે
-      </h2>
-
-      <p class="text-[13.5px] sm:text-sm text-lavender-700/85 leading-[1.85] max-w-[340px] mx-auto mb-2.5">
-        શ્રી કુળદેવી માતાજીની અસીમ કૃપાથી, પરમ પૂજ્ય પરદાદી <strong>શ્રી લાભુબેન રમણીકલાલ સોની</strong> અને <strong>શ્રી યોગિનીબેન જયંતકુમાર સોની</strong>ના આશીર્વાદથી તથા અંતરના અપાર પ્રેમ સાથે, અમારા પરિવારમાં એક નાનકડા મહેમાનના આગમનની ખુશી છવાઈ છે. આ પાવન અને આનંદમય અવસરે આપ સહપરિવાર પધારી ભાવિ માતા-પિતાને આપના સ્નેહ અને આશીર્વાદથી નવાજશો તેવી હાર્દિક વિનંતી.
-      </p>
-
-      <p class="font-sans text-[11.5px] text-lavender-700/65 leading-relaxed max-w-[330px] mx-auto mb-7">
-        With the divine blessings of Shri Kuldevi Maa, the loving blessings of great-grandmothers <strong>Shri Labhuben Ramniklal Soni</strong> &amp; <strong>Shri Yoginiben Jayantkumar Soni</strong>, and boundless love in our hearts, we warmly invite you and your entire family to shower the parents-to-be with your love and blessings.
-      </p>
-
-      <!-- Featured Parents-to-Be Card -->
-      <div class="relative bg-white rounded-3xl shadow-card border border-lavender-200/70 py-7 px-6 max-w-[345px] mx-auto mb-7">
-        <!-- Top-Left Lavender Flower Icon -->
-        <svg class="w-5 h-5 text-lavender-400 absolute top-4 left-4" viewBox="0 0 24 24" fill="currentColor">
-          <circle cx="12" cy="5.5" r="3.2"/>
-          <circle cx="18" cy="10" r="3.2"/>
-          <circle cx="15.8" cy="17" r="3.2"/>
-          <circle cx="8.2" cy="17" r="3.2"/>
-          <circle cx="6" cy="10" r="3.2"/>
-          <circle cx="12" cy="12" r="2.4" fill="#FFFFFF"/>
+      <div class="parents-card">
+        <svg class="corner-flower tl" viewBox="0 0 24 24" fill="#9c78cc">
+          <circle cx="12" cy="5" r="4" /><circle cx="19" cy="10" r="4" />
+          <circle cx="16" cy="18" r="4" /><circle cx="8" cy="18" r="4" />
+          <circle cx="5" cy="10" r="4" /><circle cx="12" cy="12" r="3.5" fill="#f0cf85" />
         </svg>
 
-        <!-- Bottom-Right Lavender Flower Icon -->
-        <svg class="w-5 h-5 text-lavender-400 absolute bottom-4 right-4" viewBox="0 0 24 24" fill="currentColor">
-          <circle cx="12" cy="5.5" r="3.2"/>
-          <circle cx="18" cy="10" r="3.2"/>
-          <circle cx="15.8" cy="17" r="3.2"/>
-          <circle cx="8.2" cy="17" r="3.2"/>
-          <circle cx="6" cy="10" r="3.2"/>
-          <circle cx="12" cy="12" r="2.4" fill="#FFFFFF"/>
+        <div class="parents-label">Parents-To-Be • ભાવિ માતા-પિતા</div>
+        <div class="parent-name-gu" id="parent1Gu">જાનવી</div>
+        <div class="parent-name-en" id="parent1En">Janvi</div>
+
+        <div class="and-word">&amp; • અને</div>
+
+        <div class="parent-name-gu" id="parent2Gu">કૌશિક</div>
+        <div class="parent-name-en" id="parent2En">Kaushik</div>
+
+        <p class="welcome-note-gu">સપરિવાર આપનું હાર્દિક સ્વાગત કરે છે</p>
+
+        <svg class="corner-flower br" viewBox="0 0 24 24" fill="#9c78cc">
+          <circle cx="12" cy="5" r="4" /><circle cx="19" cy="10" r="4" />
+          <circle cx="16" cy="18" r="4" /><circle cx="8" cy="18" r="4" />
+          <circle cx="5" cy="10" r="4" /><circle cx="12" cy="12" r="3.5" fill="#f0cf85" />
         </svg>
-
-        <div class="space-y-1">
-          <p id="mother-name-display" class="text-[26px] font-bold text-lavender-700">
-            જાનવી
-          </p>
-          <p class="text-xs font-medium text-lavender-700/60">
-            અને
-          </p>
-          <p id="father-name-display" class="text-[26px] font-bold text-lavender-700">
-            કૌશિક
-          </p>
-          <p id="couple-en-display" class="font-sans text-xs font-semibold text-lavender-500 pt-1">
-            Parents-to-Be: Janvi &amp; Kaushik
-          </p>
-        </div>
-
-        <p class="text-[11.5px] font-medium text-lavender-700/70 mt-4">
-          સપરિવાર આપનું હાર્દિક સ્વાગત કરે છે
-        </p>
       </div>
 
-      <!-- Row of 4 Cute Pastel Baby Icons -->
-      <div class="grid grid-cols-4 gap-3 max-w-[320px] mx-auto items-center justify-items-center pt-1">
-        <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none">
-          <path d="M12 24 C12 15, 36 15, 36 24 L36 38 L12 38 Z" fill="#E6D6F2" stroke="#A682C4" stroke-width="2" stroke-linejoin="round"/>
-          <rect x="20" y="27" width="8" height="11" rx="1.5" fill="#FFFFFF" stroke="#A682C4" stroke-width="1.6"/>
-          <path d="M24 29 V35 M21 32 H27" stroke="#A682C4" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Decorative Motif Strip -->
+      <div class="motif-strip">
+        <svg viewBox="0 0 44 44" width="38" height="38">
+          <path d="M8,36 L8,18 L22,8 L36,18 L36,36 Z" fill="#efe4fc" stroke="#855eb8" stroke-width="2" />
+          <path d="M22,20 L22,28 M18,24 L26,24" stroke="#855eb8" stroke-width="2" stroke-linecap="round" />
         </svg>
-
-        <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none">
-          <rect x="18" y="10" width="12" height="5" rx="2" fill="#FFFFFF" stroke="#A682C4" stroke-width="1.8"/>
-          <path d="M19 15 H29 L30 35 C30 38, 28 40, 24 40 C20 40, 18 38, 18 35 Z" fill="#FFFFFF" stroke="#A682C4" stroke-width="1.8"/>
-          <path d="M19.2 26 H28.8 L29 35 C29 37.5, 27 39, 24 39 C21 39, 19 37.5, 19 35 Z" fill="#E7C2DF"/>
+        <svg viewBox="0 0 44 44" width="38" height="38">
+          <rect x="15" y="14" width="14" height="22" rx="4" fill="#efe4fc" stroke="#855eb8" stroke-width="2" />
+          <rect x="17" y="8" width="10" height="6" rx="2" fill="#c7aee8" />
         </svg>
-
-        <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none">
-          <path d="M12 26 C12 16, 36 16, 36 26 L36 32 L12 32 Z" fill="#DFC9EE" stroke="#A682C4" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M24 20 V26 M21 23 H27" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-          <line x1="9" y1="32" x2="39" y2="32" stroke="#A682C4" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="17" cy="36" r="3.5" fill="#FFFFFF" stroke="#A682C4" stroke-width="2"/>
-          <circle cx="31" cy="36" r="3.5" fill="#FFFFFF" stroke="#A682C4" stroke-width="2"/>
+        <svg viewBox="0 0 44 44" width="38" height="38">
+          <rect x="9" y="16" width="26" height="14" rx="6" fill="#efe4fc" stroke="#855eb8" stroke-width="2" />
+          <circle cx="15" cy="33" r="3.5" fill="#855eb8" />
+          <circle cx="29" cy="33" r="3.5" fill="#855eb8" />
         </svg>
-
-        <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none">
-          <circle cx="24" cy="20" r="11" fill="#E8BEDC" stroke="#C58BB8" stroke-width="1.8"/>
-          <path d="M20 16 Q24 13 28 16" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M24 31 Q21 37 25 42" stroke="#C58BB8" stroke-width="1.8" stroke-linecap="round"/>
+        <svg viewBox="0 0 44 44" width="38" height="38">
+          <ellipse cx="22" cy="18" rx="9" ry="11" fill="#e6d4fc" stroke="#855eb8" stroke-width="2" />
+          <path d="M22,29 Q19,35 23,39" fill="none" stroke="#855eb8" stroke-width="2" />
         </svg>
       </div>
     </section>
 
-
-    <!-- ========================================================= -->
-    <!-- SECTION 3: EVENT DETAILS / SAVE THE DATE (Lavender BG)    -->
-    <!-- ========================================================= -->
-    <section class="bg-lavender-100 py-11 px-5 text-center reveal">
-      <p class="font-sans text-[11px] font-semibold tracking-[0.22em] text-lavender-700/60 uppercase mb-2">
-        SAVE THE DATE
-      </p>
-
-      <h2 class="text-2xl sm:text-[26px] font-bold text-lavender-700 mb-3">
-        પ્રસંગની વિગત
-      </h2>
-
-      <p class="text-[13px] text-lavender-700/80 mb-7">
+    <!-- EVENT DETAILS SECTION -->
+    <section class="section-block lavender-bg">
+      <div class="eyebrow-en">Save The Date</div>
+      <h2 class="section-heading-gu">પ્રસંગની વિગત</h2>
+      <p class="section-desc-gu">
         આપની અનુકૂળતા મુજબ સમય ફાળવી અમારા આનંદમાં સહભાગી થશો.
       </p>
 
-      <!-- 3 Stacked Detail Cards -->
-      <div class="space-y-3.5 max-w-[355px] mx-auto text-left mb-4">
-        <!-- Card 1: Date -->
-        <div class="bg-white rounded-2xl p-4 shadow-soft border border-white flex items-center gap-4">
-          <div class="w-11 h-11 rounded-full bg-lavender-100 flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
-              <rect x="5" y="7" width="22" height="20" rx="4" fill="#FFFFFF" stroke="#D1C4E9" stroke-width="1.5"/>
-              <path d="M5 11 C5 8.8 6.8 7 9 7 H23 C25.2 7 27 8.8 27 11 V13 H5 V11 Z" fill="#E53935"/>
-              <text x="16" y="23" text-anchor="middle" fill="#333" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="9.5">17</text>
-            </svg>
-          </div>
-          <div>
-            <p class="text-xs font-bold text-lavender-700 mb-0.5">તારીખ <span class="font-sans font-normal text-lavender-700/60">(Date)</span></p>
-            <p id="card-date-display" class="text-sm font-semibold text-lavender-700/90">
-              રવિવાર, ૧૭ જાન્યુઆરી ૨૦૨૭
-            </p>
-            <p id="card-date-en-display" class="font-sans text-xs text-lavender-700/65">
-              Sunday, January 17, 2027
-            </p>
-          </div>
-        </div>
-
-        <!-- Card 2: Time -->
-        <div class="bg-white rounded-2xl p-4 shadow-soft border border-white flex items-center gap-4">
-          <div class="w-11 h-11 rounded-full bg-lavender-100 flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
-              <path d="M7 24 C7 14, 25 14, 25 24 H7 Z" fill="#8D5524"/>
-              <rect x="6" y="23" width="20" height="3" rx="1.5" fill="#6D3F19"/>
-              <circle cx="16" cy="19" r="5" fill="#FFF8E7" stroke="#D4AF37" stroke-width="1.2"/>
-              <path d="M16 16.5 V19 L18 20" stroke="#4A2C11" stroke-width="1.3" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div>
-            <p class="text-xs font-bold text-lavender-700 mb-0.5">સમય <span class="font-sans font-normal text-lavender-700/60">(Time)</span></p>
-            <p id="card-time-display" class="text-sm font-semibold text-lavender-700/90">
-              સવારે ૯:૦૦ વાગ્યે થી
-            </p>
-            <p id="card-time-en-display" class="font-sans text-xs text-lavender-700/65">
-              9:00 AM onwards
-            </p>
-          </div>
-        </div>
-
-        <!-- Card 3: Venue -->
-        <div class="bg-white rounded-2xl p-4 shadow-soft border border-white flex items-center gap-4">
-          <div class="w-11 h-11 rounded-full bg-lavender-100 flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
-              <line x1="16" y1="15" x2="16" y2="26" stroke="#90A4AE" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="16" cy="12" r="5.5" fill="#F44336"/>
-              <circle cx="14.2" cy="10.2" r="1.5" fill="#FFCDD2"/>
-            </svg>
-          </div>
-          <div>
-            <p class="text-xs font-bold text-lavender-700 mb-0.5">સ્થળ <span class="font-sans font-normal text-lavender-700/60">(Venue)</span></p>
-            <p id="card-venue-display" class="font-sans text-sm font-bold text-lavender-700/90">
-              Royal Club Event Hall
-            </p>
-          </div>
+      <div class="detail-card">
+        <div class="detail-icon-box">📅</div>
+        <div>
+          <div class="detail-label">તારીખ • Date</div>
+          <div class="detail-value-gu" id="eventDateGu">રવિવાર, ૧૭ જાન્યુઆરી ૨૦૨૭</div>
+          <div class="detail-value-en" id="eventDateEn">Sunday, January 17, 2027</div>
         </div>
       </div>
 
-      <!-- Venue Address Box -->
-      <div class="bg-lavender-200/75 rounded-2xl py-4 px-5 max-w-[355px] mx-auto mb-6">
-        <p class="text-xs font-bold text-lavender-700 mb-1">સ્થળનું સરનામું <span class="font-sans font-normal">(Address)</span></p>
-        <p id="card-address-display" class="font-sans text-sm font-semibold text-lavender-700/90">
-          7 Craig St, Copper Cliff, ON P0M 1N0
-        </p>
+      <div class="detail-card">
+        <div class="detail-icon-box">⏰</div>
+        <div>
+          <div class="detail-label">સમય • Time</div>
+          <div class="detail-value-gu" id="eventTimeGu">સવારે ૯:૦૦ વાગ્યે થી</div>
+          <div class="detail-value-en" id="eventTimeEn">9:00 AM onwards</div>
+        </div>
       </div>
 
-      <!-- Two Action Pill Buttons -->
-      <div class="flex items-center justify-center gap-3 max-w-[355px] mx-auto">
-        <a id="map-link-btn"
-           href="https://www.google.com/maps/search/?api=1&query=Royal+Club+Event+Hall+7+Craig+St+Copper+Cliff+ON+P0M+1N0"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="flex-1 inline-flex items-center justify-center gap-1.5 bg-lavender-700 hover:bg-lavender-800 active:scale-95 text-white text-xs sm:text-[13px] font-bold py-3.5 px-4 rounded-full shadow-pill transition-all">
-          <span>સ્થળ જુઓ</span>
-          <span>↗</span>
+      <div class="detail-card">
+        <div class="detail-icon-box">📍</div>
+        <div>
+          <div class="detail-label">સ્થળ • Venue</div>
+          <div class="detail-value-gu" id="venueNameGu">રોયલ ક્લબ ઇવેન્ટ હોલ</div>
+          <div class="detail-value-en" id="venueNameEn">Royal Club Event Hall</div>
+        </div>
+      </div>
+
+      <div class="address-box">
+        <div class="address-title">સ્થળનું સરનામું • Address</div>
+        <div class="address-text" id="venueAddress">7 Craig St, Copper Cliff, ON P0M 1N0</div>
+      </div>
+
+      <div class="action-btn-row">
+        <a class="btn-primary-purple" id="mapBtn" href="https://www.google.com/maps/search/?api=1&query=Royal+Club+Event+Hall+7+Craig+St+Copper+Cliff+ON+P0M+1N0" target="_blank" rel="noopener noreferrer">
+          સ્થળ જુઓ ↗
         </a>
-
-        <button id="save-date-btn"
-                type="button"
-                onclick="downloadCalendarEvent()"
-                class="flex-1 inline-flex items-center justify-center bg-white hover:bg-lavender-50 active:scale-95 text-lavender-700 text-xs sm:text-[13px] font-bold py-3.5 px-4 rounded-full shadow-soft border border-lavender-200 transition-all">
-          તારીખ યાદ રાખો
+        <button class="btn-outline-purple" id="calendarBtn" type="button">
+          🗓️ તારીખ યાદ રાખો
         </button>
       </div>
     </section>
 
+    <!-- BLESSINGS & FAMILY SECTION -->
+    <section class="section-block">
+      <div class="eyebrow-en">With Love &amp; Blessings</div>
+      <h2 class="section-heading-gu">આપની ઉપસ્થિતિ અમારે મન અમૂલ્ય છે</h2>
 
-    <!-- ========================================================= -->
-    <!-- SECTION 4: FAMILY, GRANDPARENTS & BLESSINGS (Off-White BG)-->
-    <!-- ========================================================= -->
-    <section class="bg-lavender-50 py-12 px-5 text-center reveal">
-      <p class="font-sans text-[11px] font-semibold tracking-[0.22em] text-lavender-700/60 uppercase mb-2">
-        WITH LOVE &amp; BLESSINGS
-      </p>
-
-      <h2 class="text-[22px] sm:text-2xl font-bold text-lavender-700 mb-6">
-        પરિવાર અને સ્નેહીજનો
-      </h2>
-
-      <!-- Grandparents & Family Cards Stack -->
-      <div class="space-y-4 max-w-[355px] mx-auto mb-6">
-
-        <!-- Card A: Loving Grandparents-to-Be (દાદા-દાદી) -->
-        <div class="bg-white rounded-3xl shadow-card border border-lavender-200/70 p-5 relative overflow-hidden">
-          <div class="inline-block bg-lavender-100 text-lavender-700 text-[11px] font-bold px-3.5 py-1 rounded-full mb-3">
-            દાદા-દાદી <span class="font-sans font-medium text-lavender-700/70">• Loving Grandparents-to-Be</span>
-          </div>
-          <div class="space-y-2">
-            <div>
-              <p class="text-[15px] font-bold text-lavender-700">જીતેન્દ્રકુમાર રમણિકલાલ સોની</p>
-              <p class="font-sans text-[11.5px] text-lavender-700/65">Jitendrakumar Ramniklal Soni</p>
-            </div>
-            <div class="w-12 h-[1px] bg-lavender-200 mx-auto"></div>
-            <div>
-              <p class="text-[15px] font-bold text-lavender-700">જ્યોત્સનાબેન જીતેન્દ્રકુમાર સોની</p>
-              <p class="font-sans text-[11.5px] text-lavender-700/65">Jyotshanaben Jitendrakumar Soni</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card B: Loving Maternal Grandparents-to-Be (નાના-નાની) -->
-        <div class="bg-white rounded-3xl shadow-card border border-lavender-200/70 p-5 relative overflow-hidden">
-          <div class="inline-block bg-lavender-100 text-lavender-700 text-[11px] font-bold px-3.5 py-1 rounded-full mb-3">
-            નાના-નાની <span class="font-sans font-medium text-lavender-700/70">• Maternal Grandparents-to-Be</span>
-          </div>
-          <div class="space-y-2">
-            <div>
-              <p class="text-[15px] font-bold text-lavender-700">ચિરાગભાઈ જયંતકુમાર સોની</p>
-              <p class="font-sans text-[11.5px] text-lavender-700/65">Chiragbhai Jayantkumar Soni</p>
-            </div>
-            <div class="w-12 h-[1px] bg-lavender-200 mx-auto"></div>
-            <div>
-              <p class="text-[15px] font-bold text-lavender-700">ઉર્વીબેન ચિરાગભાઈ સોની</p>
-              <p class="font-sans text-[11.5px] text-lavender-700/65">Urviben Chiragbhai Soni</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card C: With Love & Best Wishes From (સ્નેહીજનો) -->
-        <div class="bg-white rounded-3xl shadow-card border border-lavender-200/70 p-5 text-center">
-          <div class="inline-block bg-lavender-100 text-lavender-700 text-[11px] font-bold px-3.5 py-1 rounded-full mb-3.5">
-            સ્નેહીજનો <span class="font-sans font-medium text-lavender-700/70">• With Love &amp; Best Wishes From</span>
-          </div>
-          <ul class="space-y-2.5 text-sm">
-            <li class="pb-2 border-b border-lavender-100">
-              <p class="font-bold text-lavender-700">ફાલ્ગુની તુષાર સોની <span class="text-xs font-medium text-lavender-500">(મોટી મમ્મી અને મોટા પપ્પા)</span></p>
-              <p class="font-sans text-[11px] text-lavender-700/65">Falguni Tushar Soni (Moti Mummy &amp; Mota Papa)</p>
-            </li>
-            <li class="pb-2 border-b border-lavender-100">
-              <p class="font-bold text-lavender-700">નિશિત જે. સોની <span class="text-xs font-medium text-lavender-500">(કાકા)</span></p>
-              <p class="font-sans text-[11px] text-lavender-700/65">Nishit J Soni (Uncle)</p>
-            </li>
-            <li class="pb-2 border-b border-lavender-100">
-              <p class="font-bold text-lavender-700">વર્ષા બ્રિજેશ સોની <span class="text-xs font-medium text-lavender-500">(ફઈ અને ફુઆ)</span></p>
-              <p class="font-sans text-[11px] text-lavender-700/65">Varsha Brijesh Soni (Fiaa &amp; Uncle)</p>
-            </li>
-            <li class="pb-2 border-b border-lavender-100">
-              <p class="font-bold text-lavender-700">મિતિષા વિરલ સોની <span class="text-xs font-medium text-lavender-500">(ફઈ અને ફુઆ)</span></p>
-              <p class="font-sans text-[11px] text-lavender-700/65">Mitisha Viral Soni (Fia &amp; Uncle)</p>
-            </li>
-            <li>
-              <p class="font-bold text-lavender-700">કિર્તન સોની <span class="text-xs font-medium text-lavender-500">(મામા)</span></p>
-              <p class="font-sans text-[11px] text-lavender-700/65">Kirtan Soni (Mama / Maternal Uncle)</p>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Card D: Little Wishes From (બાળ ગોપાળનો પ્રેમ) -->
-        <div class="bg-lavender-100/80 rounded-3xl border border-lavender-200/80 p-5">
-          <div class="inline-block bg-white text-lavender-700 text-[11px] font-bold px-3.5 py-1 rounded-full shadow-sm mb-2.5">
-            બાળ ગોપાળનો પ્રેમ <span class="font-sans font-medium text-lavender-700/70">• Little Wishes From</span>
-          </div>
-          <p class="text-sm font-bold text-lavender-700 leading-relaxed">
-            ખુશી, ધ્રુવિન, વિશ્વા, જીયા, ધ્રુવ, પાર્થ, ધર્મ
-          </p>
-          <p class="font-sans text-xs font-medium text-lavender-700/70 mt-1">
-            Khushi, Dhruvin, Vishwa, Jiya, Dhruv, Partha, Dhram
-          </p>
-        </div>
-      </div>
-
-      <!-- Blessings Message Card -->
-      <div class="bg-white rounded-3xl shadow-card border border-lavender-200/70 py-7 px-6 max-w-[355px] mx-auto">
-        <div class="flex items-center justify-center gap-2.5 mb-4">
-          <svg class="w-5 h-5 text-lavender-400" viewBox="0 0 24 24" fill="currentColor">
-            <circle cx="12" cy="5.5" r="3.2"/>
-            <circle cx="18" cy="10" r="3.2"/>
-            <circle cx="15.8" cy="17" r="3.2"/>
-            <circle cx="8.2" cy="17" r="3.2"/>
-            <circle cx="6" cy="10" r="3.2"/>
-            <circle cx="12" cy="12" r="2.3" fill="#FFFFFF"/>
-          </svg>
-          <svg class="w-6 h-6 text-lavender-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <circle cx="12" cy="5.5" r="3"/>
-            <circle cx="18" cy="10" r="3"/>
-            <circle cx="15.8" cy="17" r="3"/>
-            <circle cx="8.2" cy="17" r="3"/>
-            <circle cx="6" cy="10" r="3"/>
-            <circle cx="12" cy="12" r="2.2" fill="#FFFFFF"/>
-          </svg>
-          <svg class="w-5 h-5 text-lavender-400" viewBox="0 0 24 24" fill="currentColor">
-            <circle cx="12" cy="5.5" r="3.2"/>
-            <circle cx="18" cy="10" r="3.2"/>
-            <circle cx="15.8" cy="17" r="3.2"/>
-            <circle cx="8.2" cy="17" r="3.2"/>
-            <circle cx="6" cy="10" r="3.2"/>
-            <circle cx="12" cy="12" r="2.3" fill="#FFFFFF"/>
-          </svg>
-        </div>
-
-        <h3 class="text-base font-bold text-lavender-700 mb-2">
-          આપની ઉપસ્થિતિ અમારે મન અમૂલ્ય છે
-        </h3>
-
-        <p class="text-[13px] text-lavender-700/80 leading-[1.85] mb-4">
+      <div class="blessing-card">
+        <div style="font-size: 20px; margin-bottom: 8px;">❀ ✿ ❀</div>
+        <p class="section-desc-gu" style="margin-bottom: 14px;">
           વડીલોના આશીર્વાદ અને સ્નેહીજનોની શુભકામનાઓથી આ શુભ પ્રસંગ વધુ યાદગાર બનશે. આપ પધારી અમારા પરિવારની ખુશીમાં સહભાગી થશો એવી આશા રાખીએ છીએ.
         </p>
 
-        <div class="text-2xl select-none" aria-label="નમસ્તે">
-          🙏
+        <!-- Paternal & Maternal Grandparents -->
+        <div class="family-group">
+          <div class="family-group-title">Loving Grandparents-To-Be • દાદા-દાદી</div>
+          <div class="family-member-item">
+            <div class="family-name-gu">જીતેન્દ્રકુમાર રમણિકલાલ સોની</div>
+            <div class="family-name-en">Jitendrakumar Ramniklal Soni</div>
+          </div>
+          <div class="family-member-item">
+            <div class="family-name-gu">જ્યોત્સનાબેન જીતેન્દ્રકુમાર સોની</div>
+            <div class="family-name-en">Jyotshanaben Jitendrakumar Soni</div>
+          </div>
         </div>
+
+        <div class="family-group">
+          <div class="family-group-title">Loving Maternal Grandparents-To-Be • નાના-નાની</div>
+          <div class="family-member-item">
+            <div class="family-name-gu">ચિરાગભાઈ જયંતકુમાર સોની</div>
+            <div class="family-name-en">Chiragbhai Jayantkumar Soni</div>
+          </div>
+          <div class="family-member-item">
+            <div class="family-name-gu">ઉર્વીબેન ચિરાગભાઈ સોની</div>
+            <div class="family-name-en">Urviben Chiragbhai Soni</div>
+          </div>
+        </div>
+
+        <!-- Family Members -->
+        <div class="family-group">
+          <div class="family-group-title">With Love &amp; Best Wishes From • સ્નેહભર્યા આશીર્વાદ સહ</div>
+          <div class="family-member-item">
+            <div class="family-name-gu">ફાલ્ગુની તુષાર સોની (મોટી મમ્મી &amp; મોટા પપ્પા)</div>
+            <div class="family-name-en">Falguni Tushar Soni (Moti Mummy &amp; Mota Papa)</div>
+          </div>
+          <div class="family-member-item">
+            <div class="family-name-gu">નિશિત જે. સોની (કાકા)</div>
+            <div class="family-name-en">Nishit J Soni (Uncle)</div>
+          </div>
+          <div class="family-member-item">
+            <div class="family-name-gu">વર્ષા બ્રિજેશ સોની (ફઈ &amp; ફુવા)</div>
+            <div class="family-name-en">Varsha Brijesh Soni (Fiaa &amp; Uncle)</div>
+          </div>
+          <div class="family-member-item">
+            <div class="family-name-gu">મિતિષા વિરલ સોની (ફઈ &amp; ફુવા)</div>
+            <div class="family-name-en">Mitisha Viral Soni (Fia &amp; Uncle)</div>
+          </div>
+          <div class="family-member-item">
+            <div class="family-name-gu">કિર્તન સોની (મામા)</div>
+            <div class="family-name-en">Kirtan Soni (Mama / Maternal Uncle)</div>
+          </div>
+        </div>
+
+        <!-- Great-Grandmothers placed ONCE right before Little Wishes -->
+        <div class="great-grandma-box">
+          <div class="family-group-title">Loving Great-Grandmothers' Blessings • પરદાદી / પરનાનીના આશીર્વાદ</div>
+          <div class="family-member-item">
+            <div class="family-name-gu">શ્રી લાભુબેન રમણીકલાલ સોની</div>
+            <div class="family-name-en">Shri Labhuben Ramniklal Soni</div>
+          </div>
+          <div class="family-member-item" style="margin-bottom: 0;">
+            <div class="family-name-gu">શ્રી યોગિનીબેન જયંતકુમાર સોની</div>
+            <div class="family-name-en">Shri Yoginiben Jayantkumar Soni</div>
+          </div>
+        </div>
+
+        <!-- Little Wishes -->
+        <div class="little-wishes-box">
+          <div class="little-wishes-title">Little Wishes From • નાનકડી શુભેચ્છાઓ</div>
+          <div class="family-name-gu">ખુશી, ધ્રુવિન, વિશ્વા, જીયા, ધ્રુવ, પાર્થ, ધર્મ</div>
+          <div class="family-name-en">Khushi, Dhruvin, Vishwa, Jiya, Dhruv, Partha, Dhram</div>
+        </div>
+
+        <div style="font-size: 24px; margin-top: 14px;">🙏</div>
       </div>
     </section>
 
-
-    <!-- ========================================================= -->
-    <!-- SECTION 5: DARK ROYAL PURPLE FOOTER                       -->
-    <!-- ========================================================= -->
-    <footer class="royal-footer-bg text-white pt-4 pb-6 px-4 text-center relative overflow-hidden">
-      <!-- Subtle Decorative Sparkle Dots -->
-      <span class="absolute top-12 left-7 text-gold-400/50 text-xs animate-pulse-soft">✦</span>
-      <span class="absolute top-28 right-8 text-gold-400/40 text-[10px] animate-pulse-soft">✦</span>
-      <span class="absolute bottom-36 left-6 text-gold-400/35 text-[10px] animate-pulse-soft">✦</span>
-
-      <!-- Inner Translucent Frame -->
-      <div class="border border-white/15 rounded-[28px] py-8 px-5 relative">
-        <!-- Top Mantra -->
-        <p class="text-[11px] font-medium tracking-wide text-gold-300/95 mb-3 flex items-center justify-center gap-1.5">
-          <span>||</span>
-          <span>શ્રી મેલડી મા • શ્રી ગણેશાય નમઃ • શ્રી અંબે મા</span>
-          <span>||</span>
-        </p>
-
-        <!-- Gold Heading -->
-        <h2 class="text-2xl sm:text-[26px] font-bold text-gold-400 mb-3">
-          રાહ જોઈશું આપની...
-        </h2>
-
-        <!-- Subtext -->
-        <p class="text-xs sm:text-[13px] text-white/80 leading-relaxed max-w-[270px] mx-auto mb-6">
-          સ્નેહ, આશીર્વાદ અને આનંદની પળો<br/>
-          આપની સાથે માણવાની આતુરતા છે.
-        </p>
-
-        <!-- Inner Glass Card -->
-        <div class="relative bg-white/[0.07] backdrop-blur-sm border border-white/15 rounded-3xl py-7 px-5 max-w-[340px] mx-auto mb-7">
-          <span class="absolute top-3.5 left-4 text-gold-400 text-base">✦</span>
-          <span class="absolute bottom-3.5 right-4 text-gold-400 text-base">✦</span>
-
-          <p class="text-[11px] font-semibold tracking-wider text-gold-300/80 uppercase mb-1">
-            નિમંત્રક • CORDIALLY INVITED BY
-          </p>
-
-          <p id="footer-host-gu" class="text-sm font-bold text-white mb-0.5">
-            જીતેન્દ્રકુમાર રમણિકલાલ સોની પરિવાર
-          </p>
-          <p id="footer-host-en" class="font-sans text-[11.5px] text-white/75 mb-4">
-            Jitendrakumar Ramniklal Soni Family
-          </p>
-
-          <div class="w-16 h-[1px] bg-white/15 mx-auto mb-4"></div>
-
-          <p id="footer-couple-display" class="text-[23px] sm:text-2xl font-bold text-gold-400 mb-0.5">
-            જાનવી &amp; કૌશિક
-          </p>
-          <p id="footer-couple-en" class="font-sans text-xs font-medium text-gold-300/90 mb-1">
-            Janvi &amp; Kaushik
-          </p>
-          <p class="text-xs text-white/75 mb-4">
-            અને પરિવાર
-          </p>
-
-          <p id="footer-datetime-display" class="text-xs font-semibold text-white/95 tracking-wide mb-1">
-            ૧૭ જાન્યુઆરી ૨૦૨૭ • સવારે ૯:૦૦ વાગ્યે
-          </p>
-          <p id="footer-venue-display" class="font-sans text-[11.5px] text-white/75">
-            Royal Club Event Hall, Copper Cliff, ON
-          </p>
-        </div>
-
-        <!-- Bottom Action Pill Buttons -->
-        <div class="flex items-center justify-center gap-3 max-w-[340px] mx-auto">
-          <button type="button"
-                  onclick="sendWhatsAppRSVP()"
-                  class="flex-[1.4] bg-gold-400 hover:bg-gold-300 active:scale-95 text-lavender-950 text-xs sm:text-[13px] font-bold py-3.5 px-4 rounded-full shadow-lg transition-all">
-            WhatsApp પર જવાબ આપો
-          </button>
-
-          <a href="#top"
-             class="flex-1 inline-flex items-center justify-center gap-1 border border-white/30 hover:bg-white/10 active:scale-95 text-white text-xs sm:text-[13px] font-semibold py-3.5 px-3 rounded-full transition-all">
-            <span>ફરીથી જુઓ</span>
-            <span>↑</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Bottom Caption -->
-      <p class="text-[11px] text-white/60 mt-5">
-        પ્રેમ અને આશીર્વાદ સાથે • આપનું હાર્દિક સ્વાગત છે
+    <!-- ROYAL PURPLE CLOSING FOOTER -->
+    <footer class="royal-footer">
+      <div class="footer-invocation">| ✦ શ્રી ગણેશાય નમઃ ✦ |</div>
+      <h2 class="footer-heading-gu">રાહ જોઈશું આપની...</h2>
+      <p class="footer-sub-gu">
+        સ્નેહ, આશીર્વાદ અને આનંદની પળો આપની સાથે માણવાની આતુરતા છે.
       </p>
-    </footer>
 
+      <div class="footer-invite-box">
+        <div style="font-size: 12px; color: var(--accent-gold); margin-bottom: 6px;">સ્નેહભર્યું આમંત્રણ</div>
+        <p style="font-size: 13.5px; line-height: 1.55;">
+          આપ સહપરિવાર પધારી<br />
+          અમને આશીર્વાદ આપશો.
+        </p>
 
-    <!-- ========================================================= -->
-    <!-- FLOATING CONTROLS (Music Toggle & Subtle Edit Button)     -->
-    <!-- ========================================================= -->
+        <div class="footer-host-gu" id="hostNameGu">જીતેન્દ્રકુમાર રમણિકલાલ સોની પરિવાર</div>
+        <div class="footer-host-en" id="hostNameEn">Cordially Invited by Jitendrakumar Ramniklal Soni Family</div>
 
-    <!-- Top-Left Subtle Customize Trigger -->
-    <button type="button"
-            onclick="toggleEditModal(true)"
-            title="વિગતો બદલો (Edit Invitation Details)"
-            class="fixed top-4 left-4 z-40 w-9 h-9 rounded-full bg-white/80 hover:bg-white backdrop-blur-md shadow-soft border border-lavender-200/80 flex items-center justify-center text-lavender-700/75 hover:text-lavender-700 transition-all active:scale-90">
-      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 20h9"/>
-        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
-      </svg>
-    </button>
-
-    <!-- Bottom-Right Floating Music Button -->
-    <button id="music-toggle-btn"
-            type="button"
-            onclick="toggleLullabyMusic()"
-            aria-label="સંગીત ચાલુ/બંધ કરો"
-            class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-white hover:bg-lavender-50 shadow-pill border border-lavender-200/80 flex items-center justify-center text-lavender-700 transition-all active:scale-90">
-      <svg id="music-icon-svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M9 18V5l12-2v13"/>
-        <circle cx="6" cy="18" r="3"/>
-        <circle cx="18" cy="16" r="3"/>
-      </svg>
-      <span id="music-playing-ring" class="hidden absolute inset-0 rounded-full border-2 border-lavender-400 animate-ping opacity-50"></span>
-    </button>
-
-    <!-- Toast Notification Banner -->
-    <div id="toast-box"
-         class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-lavender-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 whitespace-nowrap">
-      સંદેશ તૈયાર છે!
-    </div>
-  </div>
-
-
-  <!-- ========================================================= -->
-  <!-- CUSTOMIZATION MODAL (Edit Names, Date, Venue, WhatsApp)   -->
-  <!-- ========================================================= -->
-  <div id="edit-modal" class="fixed inset-0 z-50 hidden bg-lavender-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-lavender-200 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-bold text-lavender-800">આમંત્રણ વિગતો બદલો</h3>
-        <button type="button" onclick="toggleEditModal(false)" class="w-8 h-8 rounded-full bg-lavender-100 text-lavender-700 flex items-center justify-center font-bold">
-          ✕
-        </button>
+        <div class="footer-event-line">જાનવી &amp; કૌશિક (Janvi &amp; Kaushik)</div>
+        <div class="footer-event-line" id="footerDateTime">૧૭ જાન્યુઆરી ૨૦૨૭ • સવારે ૯:૦૦ વાગ્યે થી</div>
       </div>
 
-      <form id="edit-form" onsubmit="applyCustomDetails(event)" class="space-y-3 text-left">
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-lavender-700 mb-1">માતાનું નામ (GU)</label>
-            <input id="input-mother" type="text" value="જાનવી" class="w-full rounded-xl border border-lavender-200 px-3 py-2 text-sm text-lavender-900 focus:outline-none focus:border-lavender-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-lavender-700 mb-1">પિતાનું નામ (GU)</label>
-            <input id="input-father" type="text" value="કૌશિક" class="w-full rounded-xl border border-lavender-200 px-3 py-2 text-sm text-lavender-900 focus:outline-none focus:border-lavender-500" />
-          </div>
-        </div>
+      <div class="footer-btn-row">
+        <a class="btn-gold" id="whatsappRsvpBtn" href="https://wa.me/?text=%E0%AA%B8%E0%AB%80%E0%AA%AE%E0%AA%82%E0%AA%A4%20%E0%AA%B8%E0%AA%82%E0%AA%B8%E0%AB%8D%E0%AA%95%E0%AA%BE%E0%AA%B0%20%E0%AA%B5%E0%AA%BF%E0%AA%A7%E0%AA%BF%20%E2%80%94%20%E0%AA%9C%E0%AA%BE%E0%AA%A8%E0%AA%B5%E0%AA%AC%E0%AA%BE%E0%AA%A8%E0%AA%82%20%26%20%E0%AA%95%E0%AB%8C%E0%AA%B6%E0%AA%BF%E0%AA%95%20%E0%AA%A8%E0%AA%BE%20%E0%AA%AA%E0%AB%8D%E0%AA%B0%E0%AA%B8%E0%AA%82%E0%AA%97%E0%AA%AE%E0%AA%BE%E0%AA%82%20%E0%AA%85%E0%AA%AE%E0%AA%B8%E0%AB%87%20%E0%AA%86%E0%AA%B5%E0%AA%B6%E0%AB%81%E0%AA%82%20%F0%9F%99%8F" target="_blank" rel="noopener noreferrer">
+          WhatsApp પર જવાબ આપો
+        </a>
+        <a class="btn-ghost-light" href="#top">
+          ફરીથી જુઓ ↑
+        </a>
+      </div>
 
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-lavender-700 mb-1">Mother (EN)</label>
-            <input id="input-mother-en" type="text" value="Janvi" class="w-full rounded-xl border border-lavender-200 px-3 py-2 text-sm text-lavender-900 focus:outline-none focus:border-lavender-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-lavender-700 mb-1">Father (EN)</label>
-            <input id="input-father-en" type="text" value="Kaushik" class="w-full rounded-xl border border-lavender-200 px-3 py-2 text-sm text-lavender-900 focus:outline-none focus:border-lavender-500" />
-          </div>
-        </div>
+      <div class="footer-bottom-note">
+        પ્રેમ અને આશીર્વાદ સાથે • આપનું હાર્દિક સ્વાગત છે
+      </div>
+    </footer>
+  </div>
 
-        <div>
-          <label class="block text-xs font-semibold text-lavender-700 mb-1">તારીખ (Gujarati)</label>
-          <input id="input-full-date" type="text" value="રવિવાર, ૧૭ જાન્યુઆરી ૨૦૨૭" class="w-full rounded-xl border border-lavender-200 px-3 py-2 text-sm text-lavender-900 focus:outline-none focus:border-lavender-500" />
-        </div>
+  <!-- Music Toggle Button -->
+  <button class="music-fab" id="musicBtn" type="button" title="Toggle Chime Music">♫</button>
 
-        <div>
-          <label class="block text-xs font-semibold text-lavender-700 mb-1">Date (English)</label>
-          <input id="input-date-en" type="text" value="Sunday, January 17, 2027" class="w-full rounded-xl border border-lavender-200 px-3 py-2 text-sm text-lavender-900 focus:outline-none focus:border-lavender-500" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-lavender-700 mb-1">સમય (Gujarati)</label>
-          <input id="input-time" type="text" value="સવારે ૯:૦૦ વાગ્યે થી" class="w-full rounded-xl border border-lavender-200 px-3 py-2 text-sm text-lavender-900 focus:outline-none focus:border-lavender-500" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-lavender-700 mb-1">સ્થળનું નામ (Venue)</label>
-          <input id="input-venue" type="text" value="Royal Club Event Hall" class="w-full rounded-xl border border-lavender-200 px-3 py-2 text-sm text-lavender-900 focus:outline-none focus:border-lavender-500" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-lavender-700 mb-1">સરનામું (Full Address)</label>
-          <input id="input-address" type="text" value="7 Craig St, Copper Cliff, ON P0M 1N0" class="w-full rounded-xl border border-lavender-200 px-3 py-2 text-sm text-lavender-900 focus:outline-none focus:border-lavender-500" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-lavender-700 mb-1">WhatsApp નંબર (દેશના કોડ સાથે, દા.ત. 17055551234)</label>
-          <input id="input-whatsapp" type="tel" placeholder="17055551234" class="w-full rounded-xl border border-lavender-200 px-3 py-2 text-sm text-lavender-900 focus:outline-none focus:border-lavender-500" />
-        </div>
-
-        <div class="pt-2 flex gap-2.5">
-          <button type="submit" class="flex-1 bg-lavender-700 hover:bg-lavender-800 text-white text-sm font-bold py-2.5 rounded-full shadow-md transition-all">
-            અપડેટ કરો
-          </button>
-          <button type="button" onclick="downloadUpdatedHTML()" class="flex-1 bg-lavender-100 hover:bg-lavender-200 text-lavender-800 text-sm font-bold py-2.5 rounded-full transition-all">
-            ફાઇલ ડાઉનલોડ
-          </button>
-        </div>
-      </form>
+  <!-- Editor Modal -->
+  <div class="modal-backdrop" id="editorModal">
+    <div class="modal-card">
+      <div class="modal-title">Edit Invitation Details</div>
+      <div class="field-group">
+        <label>WhatsApp RSVP Number (with country code, e.g. 17055551234)</label>
+        <input type="text" id="inputWaNumber" placeholder="Optional" />
+      </div>
+      <div class="field-group">
+        <label>Venue Address</label>
+        <input type="text" id="inputAddress" value="7 Craig St, Copper Cliff, ON P0M 1N0" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-outline-purple" type="button" id="closeEditorBtn">Cancel</button>
+        <button class="btn-primary-purple" type="button" id="saveEditorBtn">Apply</button>
+      </div>
     </div>
   </div>
 
-
-  <!-- ========================================================= -->
-  <!-- JAVASCRIPT: SCROLL REVEAL, CALENDAR, WHATSAPP & AUDIO     -->
-  <!-- ========================================================= -->
   <script>
-    // Current Invitation State
-    const inviteData = {
-      mother: 'જાનવી',
-      father: 'કૌશિક',
-      motherEn: 'Janvi',
-      fatherEn: 'Kaushik',
-      fullDate: 'રવિવાર, ૧૭ જાન્યુઆરી ૨૦૨૭',
-      dateEn: 'Sunday, January 17, 2027',
-      shortDate: '૧૭ જાન્યુઆરી ૨૦૨૭',
-      time: 'સવારે ૯:૦૦ વાગ્યે થી',
-      shortTime: 'સવારે ૯:૦૦ વાગ્યે',
-      venue: 'Royal Club Event Hall',
-      address: '7 Craig St, Copper Cliff, ON P0M 1N0',
-      whatsappNumber: ''
-    };
+    // Calendar (.ics) download
+    document.getElementById('calendarBtn').addEventListener('click', function () {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Simant Sanskar Vidhi//EN',
+        'BEGIN:VEVENT',
+        'DTSTART:20270117T090000',
+        'DTEND:20270117T130000',
+        'SUMMARY:Simant Sanskar Vidhi - Janvi & Kaushik',
+        'DESCRIPTION:Baby Shower Ceremony (Simant Sanskar Vidhi) for Janvi & Kaushik hosted by Jitendrakumar Ramniklal Soni Family.',
+        'LOCATION:Royal Club Event Hall, 7 Craig St, Copper Cliff, ON P0M 1N0',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
 
-    // 1. Scroll Reveal Observer
-    document.addEventListener('DOMContentLoaded', () => {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      }, { threshold: 0.12 });
-
-      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Simant-Sanskar-Vidhi.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
     });
 
-    // 2. Toast Notification Helper
-    function showToast(message) {
-      const toast = document.getElementById('toast-box');
-      toast.textContent = message;
-      toast.classList.remove('opacity-0');
-      toast.classList.add('opacity-100');
-      setTimeout(() => {
-        toast.classList.remove('opacity-100');
-        toast.classList.add('opacity-0');
-      }, 2800);
-    }
-
-    // 3. Download .ICS Calendar File ("તારીખ યાદ રાખો")
-    // Event: Sunday, January 17, 2027, 9:00 AM EST (14:00 UTC) to 1:00 PM EST (18:00 UTC)
-    function downloadCalendarEvent() {
-      try {
-        const title = `Simant Sanskar Vidhi - ${inviteData.motherEn} & ${inviteData.fatherEn} (${inviteData.mother} & ${inviteData.father})`;
-        const location = `${inviteData.venue}, ${inviteData.address}`;
-        const description = `With the divine blessings of Shri Kuldevi Maa, Jitendrakumar Ramniklal Soni Family warmly invites you to the Simant Sanskar Vidhi (Baby Shower Ceremony) of ${inviteData.motherEn} & ${inviteData.fatherEn}.`;
-
-        const icsContent = [
-          'BEGIN:VCALENDAR',
-          'VERSION:2.0',
-          'PRODID:-//Simant Sanskar Vidhi Invitation//GU-EN',
-          'BEGIN:VEVENT',
-          'DTSTART:20270117T140000Z',
-          'DTEND:20270117T180000Z',
-          `SUMMARY:${title}`,
-          `LOCATION:${location}`,
-          `DESCRIPTION:${description}`,
-          'END:VEVENT',
-          'END:VCALENDAR'
-        ].join('\r\n');
-
-        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.setAttribute('download', 'Simant-Sanskar-Vidhi-Janvi-Kaushik.ics');
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-
-        showToast('કેલેન્ડર રિમાઇન્ડર ડાઉનલોડ થયું! 📅');
-      } catch (err) {
-        showToast('Date: ' + inviteData.dateEn);
-      }
-    }
-
-    // 4. WhatsApp RSVP Action ("WhatsApp પર જવાબ આપો")
-    function sendWhatsAppRSVP() {
-      const msg = `જય શ્રી કૃષ્ણ! 🙏\n${inviteData.mother} અને ${inviteData.father} (${inviteData.motherEn} & ${inviteData.fatherEn}) ના સીમંત સંસ્કાર વિધિ (${inviteData.dateEn}, 9:00 AM onwards at ${inviteData.venue}) ના શુભ પ્રસંગે અમને આમંત્રણ આપવા બદલ જીતેન્દ્રકુમાર રમણિકલાલ સોની પરિવારનો ખૂબ ખૂબ આભાર. અમે સહપરિવાર ચોક્કસ પધારીશું! 🌸`;
-      const encoded = encodeURIComponent(msg);
-      const cleanPhone = inviteData.whatsappNumber.replace(/\D/g, '');
-      const waUrl = cleanPhone
-        ? `https://wa.me/${cleanPhone}?text=${encoded}`
-        : `https://api.whatsapp.com/send?text=${encoded}`;
-
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-    }
-
-    // 5. Gentle Synthesized Lullaby Chimes (Web Audio API)
+    // Gentle Web Audio chime loop
     let audioCtx = null;
-    let isPlayingMusic = false;
-    let musicInterval = null;
+    let chimeTimer = null;
+    let isPlaying = false;
+    const musicBtn = document.getElementById('musicBtn');
 
-    const lullabyNotes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 783.99];
-    let noteIndex = 0;
-
-    function playGentleChime(freq) {
+    function playChimeNote(freq, duration) {
       if (!audioCtx) return;
-      const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now);
-
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
-
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.05, audioCtx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
-
-      osc.start(now);
-      osc.stop(now + 1.85);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
     }
 
-    function toggleLullabyMusic() {
-      const ring = document.getElementById('music-playing-ring');
-      const btn = document.getElementById('music-toggle-btn');
+    function startChimeLoop() {
+      const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 783.99];
+      let idx = 0;
+      playChimeNote(notes[0], 1.2);
+      idx = 1;
+      chimeTimer = setInterval(() => {
+        playChimeNote(notes[idx % notes.length], 1.2);
+        idx++;
+      }, 1350);
+    }
 
-      if (!isPlayingMusic) {
-        try {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!audioCtx) {
-            audioCtx = new AudioContextClass();
-          }
-          if (audioCtx.state === 'suspended') {
-            audioCtx.resume();
-          }
-
-          isPlayingMusic = true;
-          ring.classList.remove('hidden');
-          btn.classList.add('bg-lavender-100');
-
-          playGentleChime(lullabyNotes[noteIndex % lullabyNotes.length]);
-          noteIndex++;
-
-          musicInterval = setInterval(() => {
-            if (isPlayingMusic) {
-              playGentleChime(lullabyNotes[noteIndex % lullabyNotes.length]);
-              noteIndex++;
-            }
-          }, 1300);
-
-          showToast('મધુર સંગીત ચાલુ થયું 🎵');
-        } catch (e) {
-          showToast('સંગીત શરૂ થઈ શક્યું નહીં');
-        }
+    musicBtn.addEventListener('click', function () {
+      if (!isPlaying) {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        startChimeLoop();
+        isPlaying = true;
+        musicBtn.classList.add('playing');
       } else {
-        isPlayingMusic = false;
-        clearInterval(musicInterval);
-        ring.classList.add('hidden');
-        btn.classList.remove('bg-lavender-100');
-        showToast('સંગીત બંધ કર્યું');
+        clearInterval(chimeTimer);
+        isPlaying = false;
+        musicBtn.classList.remove('playing');
       }
-    }
+    });
 
-    // 6. Customization Modal Handlers
-    function toggleEditModal(show) {
-      const modal = document.getElementById('edit-modal');
-      if (show) {
-        modal.classList.remove('hidden');
-      } else {
-        modal.classList.add('hidden');
+    // Quick Editor Modal
+    const modal = document.getElementById('editorModal');
+    document.getElementById('openEditorBtn').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('closeEditorBtn').addEventListener('click', () => modal.classList.remove('open'));
+    document.getElementById('saveEditorBtn').addEventListener('click', () => {
+      const addr = document.getElementById('inputAddress').value.trim();
+      const waNum = document.getElementById('inputWaNumber').value.trim().replace(/[^0-9]/g, '');
+      if (addr) {
+        document.getElementById('venueAddress').textContent = addr;
+        document.getElementById('mapBtn').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr);
       }
-    }
-
-    function applyCustomDetails(e) {
-      e.preventDefault();
-      inviteData.mother = document.getElementById('input-mother').value.trim() || 'જાનવી';
-      inviteData.father = document.getElementById('input-father').value.trim() || 'કૌશિક';
-      inviteData.motherEn = document.getElementById('input-mother-en').value.trim() || 'Janvi';
-      inviteData.fatherEn = document.getElementById('input-father-en').value.trim() || 'Kaushik';
-      inviteData.fullDate = document.getElementById('input-full-date').value.trim() || 'રવિવાર, ૧૭ જાન્યુઆરી ૨૦૨૭';
-      inviteData.dateEn = document.getElementById('input-date-en').value.trim() || 'Sunday, January 17, 2027';
-      inviteData.time = document.getElementById('input-time').value.trim() || 'સવારે ૯:૦૦ વાગ્યે થી';
-      inviteData.venue = document.getElementById('input-venue').value.trim() || 'Royal Club Event Hall';
-      inviteData.address = document.getElementById('input-address').value.trim() || '7 Craig St, Copper Cliff, ON P0M 1N0';
-      inviteData.whatsappNumber = document.getElementById('input-whatsapp').value.trim();
-
-      document.title = `સીમંત સંસ્કાર વિધિ - ${inviteData.mother} & ${inviteData.father} (${inviteData.motherEn} & ${inviteData.fatherEn})`;
-      document.getElementById('hero-date-text').textContent = inviteData.fullDate.replace(',', ' •');
-      document.getElementById('hero-date-en').textContent = `(${inviteData.dateEn})`;
-      document.getElementById('mother-name-display').textContent = inviteData.mother;
-      document.getElementById('father-name-display').textContent = inviteData.father;
-      document.getElementById('couple-en-display').textContent = `Parents-to-Be: ${inviteData.motherEn} & ${inviteData.fatherEn}`;
-      document.getElementById('card-date-display').textContent = inviteData.fullDate;
-      document.getElementById('card-date-en-display').textContent = inviteData.dateEn;
-      document.getElementById('card-time-display').textContent = inviteData.time;
-      document.getElementById('card-venue-display').textContent = inviteData.venue;
-      document.getElementById('card-address-display').textContent = inviteData.address;
-      document.getElementById('footer-couple-display').textContent = `${inviteData.mother} & ${inviteData.father}`;
-      document.getElementById('footer-couple-en').textContent = `${inviteData.motherEn} & ${inviteData.fatherEn}`;
-      document.getElementById('footer-datetime-display').textContent = `${inviteData.fullDate.split(',')[1]?.trim() || inviteData.fullDate} • ${inviteData.time}`;
-      document.getElementById('footer-venue-display').textContent = `${inviteData.venue}, ${inviteData.address}`;
-
-      const mapQuery = encodeURIComponent(`${inviteData.venue} ${inviteData.address}`);
-      document.getElementById('map-link-btn').href = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
-
-      toggleEditModal(false);
-      showToast('આમંત્રણની વિગતો અપડેટ થઈ ગઈ! ✨');
-    }
-
-    function downloadUpdatedHTML() {
-      applyCustomDetails(new Event('submit'));
-      const fullHTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      const blob = new Blob([fullHTML], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'simant-sanskar-vidhi-janvi-kaushik.html';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-      showToast('HTML ફાઇલ ડાઉનલોડ થઈ ગઈ! 📥');
-    }
+      const msg = encodeURIComponent('સીમંત સંસ્કાર વિધિ — જાનવી & કૌશિક ના પ્રસંગમાં અમારી હાજરી રહેશે 🙏');
+      document.getElementById('whatsappRsvpBtn').href = waNum
+        ? `https://wa.me/${waNum}?text=${msg}`
+        : `https://wa.me/?text=${msg}`;
+      modal.classList.remove('open');
+    });
   </script>
 </body>
 </html>
