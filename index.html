@@ -990,8 +990,8 @@
         <!-- Little Wishes -->
         <div class="little-wishes-box">
           <div class="little-wishes-title">Little Wishes From • નાનકડી શુભેચ્છાઓ</div>
-          <div class="family-name-gu">ખુશી, ધ્રુવિન, વિશ્વા, જીયા, ધ્રુવ, પાર્થ, ધર્મ</div>
-          <div class="family-name-en">Khushi, Dhruvin, Vishwa, Jiya, Dhruv, Partha, Dhram</div>
+          <div class="family-name-gu">ખુશી, ધ્રુવિન, ધ્રુવ, પાર્થ, વિશ્વા, જીયા, ધર્મ</div>
+          <div class="family-name-en">Khushi, Dhruvin, Dhruv, Partha, Vishwa, Jiya, Dharm</div>
         </div>
 
         <div style="font-size: 24px; margin-top: 14px;">🙏</div>
@@ -1104,49 +1104,184 @@
       URL.revokeObjectURL(url);
     });
 
-    // Gentle Web Audio chime loop
+    // Instrumental Krishna Bansuri (Flute) Arrangement — Krishnaya Vasudevaya cadence (No Vocals)
+    // To use your own MP3/audio file instead, set CUSTOM_SONG_URL to a direct audio link.
+    const CUSTOM_SONG_URL = '';
+    let customAudioEl = null;
     let audioCtx = null;
-    let chimeTimer = null;
+    let fluteTimer = null;
+    let droneOsc = null;
+    let droneGain = null;
     let isPlaying = false;
     const musicBtn = document.getElementById('musicBtn');
+    musicBtn.title = 'Play / Pause Krishnaya Vasudevaya Flute';
 
-    function playChimeNote(freq, duration) {
-      if (!audioCtx) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.05, audioCtx.currentTime + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration);
+    // Instrumental bansuri melody phrased to "Krishnaya Vasudevaya Haraye Paramatmane / Pranatah Kleshanashaya Govindaya Namo Namah"
+    const flutePhrase = [
+      // "Krish-na-ya"
+      { freq: 587.33, dur: 0.55, gap: 580 },  // D5
+      { freq: 659.25, dur: 0.55, gap: 580 },  // E5
+      { freq: 739.99, dur: 0.75, gap: 820 },  // F#5
+      // "Va-su-de-va-ya"
+      { freq: 739.99, dur: 0.45, gap: 470 },  // F#5
+      { freq: 880.00, dur: 0.45, gap: 470 },  // A5
+      { freq: 987.77, dur: 0.55, gap: 580 },  // B5
+      { freq: 880.00, dur: 0.50, gap: 540 },  // A5
+      { freq: 739.99, dur: 0.85, gap: 950 },  // F#5
+      // "Ha-ra-ye Pa-ra-mat-ma-ne"
+      { freq: 659.25, dur: 0.45, gap: 470 },  // E5
+      { freq: 739.99, dur: 0.45, gap: 470 },  // F#5
+      { freq: 659.25, dur: 0.65, gap: 700 },  // E5
+      { freq: 587.33, dur: 0.45, gap: 470 },  // D5
+      { freq: 659.25, dur: 0.45, gap: 470 },  // E5
+      { freq: 739.99, dur: 0.50, gap: 540 },  // F#5
+      { freq: 659.25, dur: 0.50, gap: 540 },  // E5
+      { freq: 587.33, dur: 1.00, gap: 1180 }, // D5
+      // "Pra-na-tah Kle-sha-na-sha-ya"
+      { freq: 739.99, dur: 0.45, gap: 470 },  // F#5
+      { freq: 880.00, dur: 0.45, gap: 470 },  // A5
+      { freq: 987.77, dur: 0.65, gap: 700 },  // B5
+      { freq: 1174.66, dur: 0.50, gap: 540 }, // D6
+      { freq: 987.77, dur: 0.45, gap: 470 },  // B5
+      { freq: 880.00, dur: 0.50, gap: 540 },  // A5
+      { freq: 739.99, dur: 0.50, gap: 540 },  // F#5
+      { freq: 880.00, dur: 0.90, gap: 1020 }, // A5
+      // "Go-vin-da-ya Na-mo Na-mah"
+      { freq: 739.99, dur: 0.50, gap: 540 },  // F#5
+      { freq: 659.25, dur: 0.50, gap: 540 },  // E5
+      { freq: 739.99, dur: 0.75, gap: 820 },  // F#5
+      { freq: 659.25, dur: 0.50, gap: 540 },  // E5
+      { freq: 587.33, dur: 0.50, gap: 540 },  // D5
+      { freq: 659.25, dur: 0.55, gap: 600 },  // E5
+      { freq: 587.33, dur: 1.35, gap: 1650 }  // D5 gentle pause before repeat
+    ];
+
+    function startTanpuraDrone() {
+      if (!audioCtx || droneOsc) return;
+      droneOsc = audioCtx.createOscillator();
+      droneGain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+      droneOsc.type = 'sawtooth';
+      droneOsc.frequency.setValueAtTime(146.83, audioCtx.currentTime); // D3 soft drone
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(320, audioCtx.currentTime);
+      droneGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      droneGain.gain.exponentialRampToValueAtTime(0.014, audioCtx.currentTime + 0.6);
+      droneOsc.connect(filter);
+      filter.connect(droneGain);
+      droneGain.connect(audioCtx.destination);
+      droneOsc.start();
     }
 
-    function startChimeLoop() {
-      const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 783.99];
-      let idx = 0;
-      playChimeNote(notes[0], 1.2);
-      idx = 1;
-      chimeTimer = setInterval(() => {
-        playChimeNote(notes[idx % notes.length], 1.2);
-        idx++;
-      }, 1350);
+    function stopTanpuraDrone() {
+      if (droneOsc && droneGain && audioCtx) {
+        try {
+          droneGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.08);
+          const oldOsc = droneOsc;
+          setTimeout(() => { try { oldOsc.stop(); oldOsc.disconnect(); } catch (e) {} }, 250);
+        } catch (e) {}
+      }
+      droneOsc = null;
+      droneGain = null;
+    }
+
+    function playFluteNote(freq, dur) {
+      if (!audioCtx || !isPlaying) return;
+      const now = audioCtx.currentTime;
+
+      // Primary flute tone (triangle + soft sine blend through lowpass filter)
+      const oscMain = audioCtx.createOscillator();
+      const oscAir = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const env = audioCtx.createGain();
+
+      // Gentle vibrato LFO that blooms after initial breath attack
+      const lfo = audioCtx.createOscillator();
+      const lfoGain = audioCtx.createGain();
+      lfo.frequency.setValueAtTime(5.0, now);
+      lfoGain.gain.setValueAtTime(0.5, now);
+      lfoGain.gain.linearRampToValueAtTime(4.2, now + Math.min(0.45, dur * 0.6));
+      lfo.connect(lfoGain);
+      lfoGain.connect(oscMain.frequency);
+
+      oscMain.type = 'triangle';
+      oscMain.frequency.setValueAtTime(freq * 0.982, now);
+      oscMain.frequency.exponentialRampToValueAtTime(freq, now + 0.11);
+
+      oscAir.type = 'sine';
+      oscAir.frequency.setValueAtTime(freq * 2, now);
+
+      const airGain = audioCtx.createGain();
+      airGain.gain.setValueAtTime(0.011, now);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1550, now);
+      filter.Q.setValueAtTime(1.3, now);
+
+      env.gain.setValueAtTime(0.0008, now);
+      env.gain.linearRampToValueAtTime(0.088, now + 0.12);
+      env.gain.setValueAtTime(0.072, now + Math.max(0.15, dur - 0.18));
+      env.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+
+      oscMain.connect(filter);
+      oscAir.connect(airGain);
+      airGain.connect(filter);
+      filter.connect(env);
+      env.connect(audioCtx.destination);
+
+      lfo.start(now);
+      oscMain.start(now);
+      oscAir.start(now);
+
+      const stopAt = now + dur + 0.05;
+      lfo.stop(stopAt);
+      oscMain.stop(stopAt);
+      oscAir.stop(stopAt);
+    }
+
+    function scheduleNextFluteStep(stepIndex) {
+      if (!isPlaying) return;
+      const item = flutePhrase[stepIndex % flutePhrase.length];
+      playFluteNote(item.freq, item.dur);
+      fluteTimer = setTimeout(() => {
+        scheduleNextFluteStep(stepIndex + 1);
+      }, item.gap);
     }
 
     musicBtn.addEventListener('click', function () {
+      if (CUSTOM_SONG_URL) {
+        if (!customAudioEl) {
+          customAudioEl = new Audio(CUSTOM_SONG_URL);
+          customAudioEl.loop = true;
+        }
+        if (!isPlaying) {
+          customAudioEl.play().then(() => {
+            isPlaying = true;
+            musicBtn.classList.add('playing');
+          }).catch(() => {});
+        } else {
+          customAudioEl.pause();
+          isPlaying = false;
+          musicBtn.classList.remove('playing');
+        }
+        return;
+      }
+
       if (!isPlaying) {
         audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') audioCtx.resume();
-        startChimeLoop();
         isPlaying = true;
         musicBtn.classList.add('playing');
+        startTanpuraDrone();
+        scheduleNextFluteStep(0);
       } else {
-        clearInterval(chimeTimer);
         isPlaying = false;
         musicBtn.classList.remove('playing');
+        if (fluteTimer) {
+          clearTimeout(fluteTimer);
+          fluteTimer = null;
+        }
+        stopTanpuraDrone();
       }
     });
 
