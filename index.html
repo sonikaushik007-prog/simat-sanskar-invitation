@@ -734,6 +734,10 @@
       margin-top: 14px;
     }
 
+    /* RSVP name check */
+    .rsvp-input.invalid { border-color: #ff8a8a; box-shadow: 0 0 0 2px rgba(255, 138, 138, 0.45); }
+    .rsvp-error { font-size: 12px; font-weight: 600; color: #ffd0d0; margin: -4px 0 10px; }
+
     /* Welcome screen: the guest's tap on it starts the music */
     body.splash-open { overflow: hidden; }
     .welcome-splash {
@@ -1091,10 +1095,11 @@
       </div>
 
       <div class="rsvp-box">
-        <label class="rsvp-label" for="rsvpGuestName">તમારું નામ • Your Name (Optional)</label>
+        <label class="rsvp-label" for="rsvpGuestName">તમારું નામ • Your Name</label>
         <div class="rsvp-row">
-          <input type="text" id="rsvpGuestName" class="rsvp-input" placeholder="e.g. Rajeshbhai &amp; Family" />
+          <input type="text" id="rsvpGuestName" class="rsvp-input" maxlength="80" autocomplete="name" placeholder="e.g. Rajeshbhai &amp; Family" />
         </div>
+        <div class="rsvp-error" id="rsvpNameError" hidden>કૃપા કરીને તમારું નામ લખો • Please enter your name</div>
         <label class="rsvp-label">કેટલા સભ્યો આવશે? • How Many People Coming?</label>
         <div class="rsvp-row" style="margin-bottom: 0; justify-content: space-between;">
           <span style="font-size: 13px; color: rgba(255,255,255,0.9);">Total Guests / સભ્યો:</span>
@@ -1385,17 +1390,54 @@
     });
 
     // Guest count & WhatsApp RSVP builder
+    // ---- RSVP SETTINGS (fill these in) ----
+    // 1. Your WhatsApp number with country code, digits only (e.g. '17055551234'),
+    //    so every guest's reply comes straight to you. Leave '' to let guests pick the contact.
+    const HOST_WHATSAPP_NUMBER = '';
+    // 2. Your Google Sheet link (the Apps Script "Web app" URL, see RSVP-SETUP.md).
+    //    Every RSVP (name + number of guests) is then saved to the sheet automatically.
+    const RSVP_SHEET_URL = '';
+
+    const PAGE_LANG = 'both';
     let guestCount = 2;
-    let configuredWaNumber = '';
+    let configuredWaNumber = HOST_WHATSAPP_NUMBER.replace(/[^0-9]/g, '');
     const guestDisplay = document.getElementById('guestCountDisplay');
     const guestNameInput = document.getElementById('rsvpGuestName');
     const rsvpLivePreview = document.getElementById('rsvpLivePreview');
+    const rsvpNameError = document.getElementById('rsvpNameError');
+
+    function buildRsvpText(nameVal) {
+      const namePart = nameVal ? ` (${nameVal})` : '';
+      const guestWordEn = guestCount === 1 ? '1 Guest' : `${guestCount} Guests`;
+      if (PAGE_LANG === 'en') {
+        return `Simant Sanskar Vidhi — Janvi & Kaushik: ${nameVal ? nameVal + ' — ' : ''}we will attend, ${guestWordEn} 🙏`;
+      }
+      if (PAGE_LANG === 'gu') {
+        return `સીમંત સંસ્કાર વિધિ — જાનવી & કૌશિક${namePart} ના પ્રસંગમાં અમે ${guestCount} સભ્યો આવશું 🙏`;
+      }
+      return `સીમંત સંસ્કાર વિધિ — જાનવી & કૌશિક${namePart} ના પ્રસંગમાં અમે ${guestCount} સભ્યો (${guestWordEn}) આવશું 🙏`;
+    }
+
+    // Saves one row (time, name, guests, version) to the Google Sheet.
+    function saveRsvpToSheet(nameVal) {
+      if (!RSVP_SHEET_URL) return;
+      const payload = JSON.stringify({ name: nameVal, guests: guestCount, lang: PAGE_LANG });
+      try {
+        const blob = new Blob([payload], { type: 'text/plain;charset=utf-8' });
+        if (navigator.sendBeacon && navigator.sendBeacon(RSVP_SHEET_URL, blob)) return;
+      } catch (err) {}
+      fetch(RSVP_SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: payload
+      }).catch(() => {});
+    }
 
     function updateWhatsappRsvpLink() {
       const nameVal = guestNameInput.value.trim();
-      const namePart = nameVal ? ` (${nameVal})` : '';
-      const guestWordEn = guestCount === 1 ? '1 Guest' : `${guestCount} Guests`;
-      const text = `સીમંત સંસ્કાર વિધિ — જાનવી & કૌશિક${namePart} ના પ્રસંગમાં અમે ${guestCount} સભ્યો (${guestWordEn}) આવશું 🙏`;
+      const text = buildRsvpText(nameVal);
       rsvpLivePreview.textContent = text;
       const encodedMsg = encodeURIComponent(text);
       document.getElementById('whatsappRsvpBtn').href = configuredWaNumber
@@ -1419,7 +1461,26 @@
       }
     });
 
-    guestNameInput.addEventListener('input', updateWhatsappRsvpLink);
+    guestNameInput.addEventListener('input', () => {
+      if (guestNameInput.value.trim()) {
+        guestNameInput.classList.remove('invalid');
+        rsvpNameError.hidden = true;
+      }
+      updateWhatsappRsvpLink();
+    });
+
+    // A name is needed so the reply can be tracked; then save it and open WhatsApp.
+    document.getElementById('whatsappRsvpBtn').addEventListener('click', (e) => {
+      const nameVal = guestNameInput.value.trim();
+      if (!nameVal) {
+        e.preventDefault();
+        guestNameInput.classList.add('invalid');
+        rsvpNameError.hidden = false;
+        guestNameInput.focus();
+        return;
+      }
+      saveRsvpToSheet(nameVal);
+    });
     updateWhatsappRsvpLink();
 
     // Quick Editor Modal

@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>સીમંત સંસ્કાર વિધિ — જાનવી &amp; કૌશિક</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-lavender-soft: #f4eefb;
+      --bg-lavender-mid: #ece2f8;
+      --bg-white: #ffffff;
+      --royal-purple: #4b2574;
+      --royal-purple-dark: #331652;
+      --royal-purple-deep: #240e3c;
+      --accent-gold: #f0cf85;
+      --text-dark: #221633;
+      --text-muted: #5d4f73;
+      --card-border: #e5d8f5;
+      --shadow-soft: 0 12px 32px rgba(75, 37, 116, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+      background-color: #1c102b;
+      color: var(--text-dark);
+      line-height: 1.65;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .invitation-shell {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg-white);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Top Edit Trigger */
+    .edit-fab {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 60;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(75, 37, 116, 0.22);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--royal-purple);
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(34, 22, 51, 0.14);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .edit-fab:hover {
+      transform: scale(1.06);
+      background: #ffffff;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(180deg, #f5effc 0%, #ebe0f8 100%);
+      padding: 0 20px 36px;
+      text-align: center;
+      position: relative;
+    }
+
+    .bunting-wrap {
+      width: calc(100% + 40px);
+      margin-left: -20px;
+      margin-bottom: 10px;
+    }
+
+    .invocation-top {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--royal-purple);
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+    }
+
+    .pitrukrupa-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--royal-purple-dark);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--card-border);
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .main-title-gu {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--royal-purple);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .main-title-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .hero-subtext {
+      font-size: 14.5px;
+      color: var(--text-dark);
+      max-width: 390px;
+      margin: 0 auto 18px;
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-white);
+      color: var(--royal-purple);
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(75, 37, 116, 0.1);
+      border: 1px solid var(--card-border);
+      margin-bottom: 22px;
+    }
+
+    .hero-illustration-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 4px auto 12px;
+      position: relative;
+    }
+
+    .scroll-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* Section Styling */
+    .section-block {
+      padding: 36px 22px;
+      background: var(--bg-white);
+      text-align: center;
+    }
+
+    .section-block.lavender-bg {
+      background: linear-gradient(180deg, #f6f0fd 0%, #efe5fb 100%);
+    }
+
+    .eyebrow-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--royal-purple);
+      opacity: 0.78;
+      margin-bottom: 6px;
+    }
+
+    .section-heading-gu {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--royal-purple);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .section-desc-gu {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 400px;
+      margin: 0 auto 20px;
+    }
+
+    /* Parents Card */
+    .parents-card {
+      background: linear-gradient(180deg, #fbf8ff 0%, #f3ebfc 100%);
+      border: 1.5px solid var(--card-border);
+      border-radius: 22px;
+      padding: 24px 18px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      margin: 14px auto 22px;
+    }
+
+    .corner-flower {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      opacity: 0.55;
+    }
+
+    .corner-flower.tl { top: 12px; left: 12px; }
+    .corner-flower.br { bottom: 12px; right: 12px; }
+
+    .parents-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .parent-name-gu {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--royal-purple);
+      line-height: 1.3;
+    }
+
+    .parent-name-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .and-word {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--royal-purple);
+      margin: 6px 0;
+    }
+
+    .welcome-note-gu {
+      margin-top: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    /* Decorative Icons Strip */
+    .motif-strip {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 8px 6px 0;
+      opacity: 0.85;
+    }
+
+    /* Event Details Cards */
+    .detail-card {
+      background: var(--bg-white);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(75, 37, 116, 0.05);
+    }
+
+    .detail-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #f4ecfd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 20px;
+    }
+
+    .detail-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--royal-purple);
+      margin-bottom: 2px;
+    }
+
+    .detail-value-gu {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.35;
+    }
+
+    .detail-value-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .address-box {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-top: 6px;
+      margin-bottom: 18px;
+    }
+
+    .address-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--royal-purple);
+      margin-bottom: 4px;
+    }
+
+    .address-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .action-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn-primary-purple {
+      background: var(--royal-purple);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(75, 37, 116, 0.22);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary-purple:hover {
+      background: var(--royal-purple-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-purple {
+      background: #ffffff;
+      color: var(--royal-purple);
+      border: 1.5px solid var(--royal-purple);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-outline-purple:hover {
+      background: #f6effe;
+      transform: translateY(-1px);
+    }
+
+    /* Blessings & Family Section */
+    .blessing-card {
+      background: #fdfaff;
+      border: 1.5px solid var(--card-border);
+      border-radius: 20px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 18px;
+    }
+
+    .family-group {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed #dcc8f5;
+      text-align: center;
+    }
+
+    .family-group-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--royal-purple);
+      margin-bottom: 8px;
+    }
+
+    .family-member-item {
+      margin-bottom: 8px;
+    }
+
+    .family-name-gu {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .family-name-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .great-grandma-box {
+      background: #f6effe;
+      border: 1px solid #d9c2f5;
+      border-radius: 16px;
+      padding: 14px 14px;
+      margin-top: 16px;
+    }
+
+    .little-wishes-box {
+      background: #fff9ec;
+      border: 1px solid #f2dc9b;
+      border-radius: 16px;
+      padding: 14px 14px;
+      margin-top: 14px;
+    }
+
+    .little-wishes-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #7c5300;
+      margin-bottom: 6px;
+    }
+
+    /* Royal Purple Footer */
+    .royal-footer {
+      background: linear-gradient(180deg, #4b2574 0%, #2c1249 100%);
+      color: #ffffff;
+      padding: 36px 22px 28px;
+      text-align: center;
+    }
+
+    .footer-invocation {
+      font-size: 13px;
+      color: var(--accent-gold);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .footer-heading-gu {
+      font-size: 25px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .footer-sub-gu {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 360px;
+      margin: 0 auto 20px;
+    }
+
+    .footer-invite-box {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(240, 207, 133, 0.45);
+      border-radius: 20px;
+      padding: 22px 16px;
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .footer-host-gu {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--accent-gold);
+      margin-top: 8px;
+      line-height: 1.35;
+    }
+
+    .footer-host-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 10px;
+    }
+
+    .footer-event-line {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-top: 6px;
+    }
+
+    .footer-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .btn-gold {
+      background: var(--accent-gold);
+      color: #240e3c;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-ghost-light {
+      background: transparent;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .footer-bottom-note {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.78);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 14px;
+    }
+
+
+    .rsvp-box {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(240, 207, 133, 0.35);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .rsvp-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    .rsvp-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .rsvp-input {
+      flex: 1;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(240, 207, 133, 0.5);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--text-dark);
+      font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+    }
+
+    .guest-count-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(240, 207, 133, 0.5);
+    }
+
+    .step-btn {
+      width: 34px;
+      height: 36px;
+      border: none;
+      background: #efe4fc;
+      color: var(--royal-purple);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .step-val {
+      min-width: 34px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--text-dark);
+    }
+
+
+    .rsvp-preview-line {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(36, 14, 60, 0.35);
+      font-size: 12.5px;
+      color: #fff6dc;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    /* Floating Music Button */
+    .music-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 60;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      background: var(--royal-purple);
+      color: var(--accent-gold);
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(36, 14, 60, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .music-fab.playing {
+      background: var(--accent-gold);
+      color: var(--royal-purple-deep);
+    }
+
+    /* Customizer Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 9, 34, 0.65);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      max-height: 86vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--royal-purple);
+      margin-bottom: 12px;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbb6e8;
+      border-radius: 10px;
+      font-size: 13.5px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+
+    /* RSVP name check */
+    .rsvp-input.invalid { border-color: #ff8a8a; box-shadow: 0 0 0 2px rgba(255, 138, 138, 0.45); }
+    .rsvp-error { font-size: 12px; font-weight: 600; color: #ffd0d0; margin: -4px 0 10px; }
+
+    /* Welcome screen: the guest's tap on it starts the music */
+    body.splash-open { overflow: hidden; }
+    .welcome-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      text-align: center;
+      color: #ffffff;
+      cursor: pointer;
+      background: radial-gradient(circle at 50% 35%, var(--royal-purple) 0%, var(--royal-purple-dark) 55%, var(--royal-purple-deep) 100%);
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+    .welcome-splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .welcome-splash .splash-invocation {
+      color: var(--accent-gold);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .welcome-splash .splash-title {
+      font-size: clamp(1.9rem, 7vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 4px 0 0;
+    }
+    .welcome-splash .splash-names {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--bg-lavender-mid);
+    }
+    .welcome-splash .splash-open-btn {
+      margin-top: 22px;
+      padding: 14px 34px;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent-gold);
+      color: var(--royal-purple-deep);
+      font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(240, 207, 133, 0.35);
+      animation: splashPulse 1.8s ease-in-out infinite;
+    }
+    .welcome-splash .splash-hint {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      color: var(--bg-lavender-mid);
+      opacity: 0.85;
+    }
+    @keyframes splashPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+  </style>
+</head>
+<body class="splash-open">
+  <div class="welcome-splash" id="welcomeSplash" role="button" tabindex="0" aria-label="Open invitation">
+    <div class="splash-invocation">|| શ્રી ગણેશાય નમઃ ||</div>
+    <h1 class="splash-title">સીમંત સંસ્કાર વિધિ</h1>
+    <div class="splash-names">જાનવી &amp; કૌશિક</div>
+    <button class="splash-open-btn" type="button">આમંત્રણ ખોલો</button>
+    <div class="splash-hint">🎵 સંગીત સાથે</div>
+  </div>
+
+  <button class="edit-fab" id="openEditorBtn" title="Edit Details">✏️</button>
+
+  <div class="invitation-shell" id="top">
+    <!-- HERO SECTION -->
+    <header class="hero-section">
+      <div class="bunting-wrap">
+        <svg viewBox="0 0 480 62" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <path d="M-10,8 Q240,46 490,8" fill="none" stroke="#9b79c7" stroke-width="2" />
+          <polygon points="35,14 53,16 42,36" fill="#b799de" />
+          <polygon points="85,20 103,21 93,42" fill="#9572c4" />
+          <polygon points="138,24 156,25 146,46" fill="#c7aee8" />
+          <polygon points="192,27 210,27 201,48" fill="#a886d6" />
+          <polygon points="246,28 264,28 255,49" fill="#8d68be" />
+          <polygon points="300,27 318,27 309,48" fill="#c7aee8" />
+          <polygon points="354,24 372,25 363,46" fill="#a886d6" />
+          <polygon points="406,20 424,19 415,40" fill="#9572c4" />
+          <polygon points="452,14 468,12 459,32" fill="#b799de" />
+        </svg>
+      </div>
+
+      <div class="invocation-top">|| શ્રી મેલડી મા || &nbsp; || શ્રી ગણેશાય નમઃ || &nbsp; || શ્રી અંબે મા ||</div>
+      <div class="pitrukrupa-badge">પિતૃકૃપા</div>
+
+      <h1 class="main-title-gu">સીમંત સંસ્કાર વિધિ</h1>
+
+      <p class="hero-subtext">
+        નાનકડા મહેમાનના આગમનની ખુશીમાં આપ સહપરિવારને સ્નેહભર્યું આમંત્રણ પાઠવીએ છીએ.
+      </p>
+
+      <div class="date-pill">
+        <span>✦</span>
+        <span id="heroDatePill">રવિવાર, ૧૭ જાન્યુઆરી ૨૦૨૭ • સવારે ૯:૦૦ વાગ્યે થી</span>
+        <span>✦</span>
+      </div>
+
+      <!-- Custom Illustration: Blocks, Cradle & Baby Bottle -->
+      <div class="hero-illustration-row">
+        <svg viewBox="0 0 260 135" width="260" height="135" xmlns="http://www.w3.org/2000/svg">
+          <!-- Soft oval backdrop -->
+          <ellipse cx="145" cy="112" rx="88" ry="14" fill="#dfd0f4" />
+          <!-- Baby Blocks on left -->
+          <g transform="translate(22, 30)">
+            <rect x="0" y="14" width="32" height="32" rx="6" fill="#9f7cd1" />
+            <text x="16" y="36" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="16">B</text>
+            <rect x="20" y="34" width="32" height="32" rx="6" fill="#c4a9e8" />
+            <text x="36" y="56" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="16">A</text>
+          </g>
+          <!-- Cradle -->
+          <path d="M95,72 Q145,42 195,72" fill="none" stroke="#855eb8" stroke-width="5" stroke-linecap="round" />
+          <path d="M92,74 L198,74 Q192,106 145,106 Q98,106 92,74 Z" fill="#b898e3" />
+          <path d="M100,82 Q145,96 190,82" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+          <!-- Baby face -->
+          <circle cx="145" cy="64" r="19" fill="#f7c9ad" />
+          <path d="M128,58 Q145,43 162,58 Q154,51 145,51 Q136,51 128,58 Z" fill="#5e3a24" />
+          <path d="M136,63 Q139,60 142,63" fill="none" stroke="#3b2316" stroke-width="2" stroke-linecap="round" />
+          <path d="M148,63 Q151,60 154,63" fill="none" stroke="#3b2316" stroke-width="2" stroke-linecap="round" />
+          <path d="M140,70 Q145,75 150,70" fill="none" stroke="#8f4c3b" stroke-width="2" stroke-linecap="round" />
+          <!-- Feeding Bottle on right -->
+          <g transform="translate(206, 62)">
+            <rect x="4" y="0" width="12" height="8" rx="3" fill="#855eb8" />
+            <rect x="2" y="8" width="16" height="6" rx="2" fill="#d3bceF" />
+            <rect x="2" y="14" width="16" height="28" rx="4" fill="#ffffff" stroke="#855eb8" stroke-width="2" />
+            <rect x="4" y="25" width="12" height="15" rx="2" fill="#dec8fa" />
+          </g>
+        </svg>
+      </div>
+
+      <p class="scroll-hint">નીચે સ્ક્રોલ કરીને આમંત્રણ વાંચો ↓</p>
+    </header>
+
+    <!-- PARENTS & WELCOME SECTION -->
+    <section class="section-block">
+      <div class="eyebrow-en">એક નાનકડું સ્મિત આવી રહ્યું છે</div>
+      <h2 class="section-heading-gu">ખુશીઓના આ અવસરે</h2>
+
+      <p class="section-desc-gu">
+        કુળદેવી માતાજીની કૃપા અને અપાર સ્નેહથી અમારા પરિવારમાં એક નાનકડા મહેમાનના આગમનની ખુશી છવાઈ છે. આ આનંદના પ્રસંગે આપ સહપરિવાર પધારી ભાવિ માતા-પિતાને આશીર્વાદ આપશો તેવી હાર્દિક વિનંતી.
+      </p>
+
+      <div class="parents-card">
+        <svg class="corner-flower tl" viewBox="0 0 24 24" fill="#9c78cc">
+          <circle cx="12" cy="5" r="4" /><circle cx="19" cy="10" r="4" />
+          <circle cx="16" cy="18" r="4" /><circle cx="8" cy="18" r="4" />
+          <circle cx="5" cy="10" r="4" /><circle cx="12" cy="12" r="3.5" fill="#f0cf85" />
+        </svg>
+
+        <div class="parents-label">ભાવિ માતા-પિતા</div>
+        <div class="parent-name-gu" id="parent1Gu">જાનવી</div>
+
+        <div class="and-word">અને</div>
+
+        <div class="parent-name-gu" id="parent2Gu">કૌશિક</div>
+
+        <p class="welcome-note-gu">સહપરિવાર આપનું હાર્દિક સ્વાગત કરે છે</p>
+
+        <svg class="corner-flower br" viewBox="0 0 24 24" fill="#9c78cc">
+          <circle cx="12" cy="5" r="4" /><circle cx="19" cy="10" r="4" />
+          <circle cx="16" cy="18" r="4" /><circle cx="8" cy="18" r="4" />
+          <circle cx="5" cy="10" r="4" /><circle cx="12" cy="12" r="3.5" fill="#f0cf85" />
+        </svg>
+      </div>
+
+      <!-- Decorative Motif Strip -->
+      <div class="motif-strip">
+        <svg viewBox="0 0 44 44" width="38" height="38">
+          <path d="M8,36 L8,18 L22,8 L36,18 L36,36 Z" fill="#efe4fc" stroke="#855eb8" stroke-width="2" />
+          <path d="M22,20 L22,28 M18,24 L26,24" stroke="#855eb8" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <svg viewBox="0 0 44 44" width="38" height="38">
+          <rect x="15" y="14" width="14" height="22" rx="4" fill="#efe4fc" stroke="#855eb8" stroke-width="2" />
+          <rect x="17" y="8" width="10" height="6" rx="2" fill="#c7aee8" />
+        </svg>
+        <svg viewBox="0 0 44 44" width="38" height="38">
+          <rect x="9" y="16" width="26" height="14" rx="6" fill="#efe4fc" stroke="#855eb8" stroke-width="2" />
+          <circle cx="15" cy="33" r="3.5" fill="#855eb8" />
+          <circle cx="29" cy="33" r="3.5" fill="#855eb8" />
+        </svg>
+        <svg viewBox="0 0 44 44" width="38" height="38">
+          <ellipse cx="22" cy="18" rx="9" ry="11" fill="#e6d4fc" stroke="#855eb8" stroke-width="2" />
+          <path d="M22,29 Q19,35 23,39" fill="none" stroke="#855eb8" stroke-width="2" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- EVENT DETAILS SECTION -->
+    <section class="section-block lavender-bg">
+      <div class="eyebrow-en">તારીખ નોંધી લો</div>
+      <h2 class="section-heading-gu">પ્રસંગની વિગત</h2>
+      <p class="section-desc-gu">
+        આપની અનુકૂળતા મુજબ સમય ફાળવી અમારા આનંદમાં સહભાગી થશો.
+      </p>
+
+      <div class="detail-card">
+        <div class="detail-icon-box">📅</div>
+        <div>
+          <div class="detail-label">તારીખ</div>
+          <div class="detail-value-gu" id="eventDateGu">રવિવાર, ૧૭ જાન્યુઆરી ૨૦૨૭</div>
+        </div>
+      </div>
+
+      <div class="detail-card">
+        <div class="detail-icon-box">⏰</div>
+        <div>
+          <div class="detail-label">સમય</div>
+          <div class="detail-value-gu" id="eventTimeGu">સવારે ૯:૦૦ વાગ્યે થી</div>
+        </div>
+      </div>
+
+      <div class="detail-card">
+        <div class="detail-icon-box">📍</div>
+        <div>
+          <div class="detail-label">સ્થળ</div>
+          <div class="detail-value-gu" id="venueNameGu">રોયલ ક્લબ ઇવેન્ટ હોલ</div>
+        </div>
+      </div>
+
+      <div class="address-box">
+        <div class="address-title">સ્થળનું સરનામું</div>
+        <div class="address-text" id="venueAddress">7 Craig St, Copper Cliff, ON P0M 1N0</div>
+      </div>
+
+      <div class="action-btn-row">
+        <a class="btn-primary-purple" id="mapBtn" href="https://www.google.com/maps/search/?api=1&query=Royal+Club+Event+Hall+7+Craig+St+Copper+Cliff+ON+P0M+1N0" target="_blank" rel="noopener noreferrer">
+          સ્થળ જુઓ ↗
+        </a>
+        <button class="btn-outline-purple" id="calendarBtn" type="button">
+          🗓️ તારીખ યાદ રાખો
+        </button>
+      </div>
+    </section>
+
+    <!-- BLESSINGS & FAMILY SECTION -->
+    <section class="section-block">
+      <div class="eyebrow-en">સ્નેહ અને આશીર્વાદ સહ</div>
+      <h2 class="section-heading-gu">આપની ઉપસ્થિતિ અમારે મન અમૂલ્ય છે</h2>
+
+      <div class="blessing-card">
+        <div style="font-size: 20px; margin-bottom: 8px;">❀ ✿ ❀</div>
+        <p class="section-desc-gu" style="margin-bottom: 14px;">
+          વડીલોના આશીર્વાદ અને સ્નેહીજનોની શુભકામનાઓથી આ શુભ પ્રસંગ વધુ યાદગાર બનશે. આપ પધારી અમારા પરિવારની ખુશીમાં સહભાગી થશો એવી આશા રાખીએ છીએ.
+        </p>
+
+        <!-- Paternal & Maternal Grandparents -->
+        <div class="family-group">
+          <div class="family-group-title">દાદા-દાદી</div>
+          <div class="family-member-item">
+            <div class="family-name-gu">જીતેન્દ્રકુમાર રમણિકલાલ સોની</div>
+          </div>
+          <div class="family-member-item">
+            <div class="family-name-gu">જ્યોત્સનાબેન જીતેન્દ્રકુમાર સોની</div>
+          </div>
+        </div>
+
+        <div class="family-group">
+          <div class="family-group-title">નાના-નાની</div>
+          <div class="family-member-item">
+            <div class="family-name-gu">ચિરાગભાઈ જયંતકુમાર સોની</div>
+          </div>
+          <div class="family-member-item">
+            <div class="family-name-gu">ઉર્વીબેન ચિરાગભાઈ સોની</div>
+          </div>
+        </div>
+
+        <!-- Family Members -->
+        <div class="family-group">
+          <div class="family-group-title">સ્નેહભર્યા આશીર્વાદ સહ</div>
+          <div class="family-member-item">
+            <div class="family-name-gu">ફાલ્ગુની તુષાર સોની (મોટી મમ્મી &amp; મોટા પપ્પા)</div>
+          </div>
+          <div class="family-member-item">
+            <div class="family-name-gu">નિશિત જે. સોની (મોટા પપ્પા)</div>
+          </div>
+          <div class="family-member-item">
+            <div class="family-name-gu">વર્ષા બ્રિજેશ સોની (ફઈ &amp; ફુવા)</div>
+          </div>
+          <div class="family-member-item">
+            <div class="family-name-gu">મિતિષા વિરલ સોની (ફઈ &amp; ફુવા)</div>
+          </div>
+          <div class="family-member-item">
+            <div class="family-name-gu">કિર્તન સોની (મામા)</div>
+          </div>
+        </div>
+
+        <!-- Great-Grandmothers placed ONCE right before Little Wishes -->
+        <div class="great-grandma-box">
+          <div class="family-group-title">પરદાદી / પરનાનીના આશીર્વાદ</div>
+          <div class="family-member-item">
+            <div class="family-name-gu">શ્રી લાભુબેન રમણીકલાલ સોની</div>
+          </div>
+          <div class="family-member-item" style="margin-bottom: 0;">
+            <div class="family-name-gu">શ્રી યોગિનીબેન જયંતકુમાર સોની</div>
+          </div>
+        </div>
+
+        <!-- Little Wishes -->
+        <div class="little-wishes-box">
+          <div class="little-wishes-title">નાનકડી શુભેચ્છાઓ</div>
+          <div class="family-name-gu">ખુશી, ધ્રુવિન, ધ્રુવ, પ્રથા, વિશ્વા, જીયા, ધર્મ</div>
+        </div>
+
+        <div style="font-size: 24px; margin-top: 14px;">🙏</div>
+      </div>
+    </section>
+
+    <!-- ROYAL PURPLE CLOSING FOOTER -->
+    <footer class="royal-footer">
+      <div class="footer-invocation">| ✦ શ્રી ગણેશાય નમઃ ✦ |</div>
+      <h2 class="footer-heading-gu">રાહ જોઈશું આપની...</h2>
+      <p class="footer-sub-gu">
+        સ્નેહ, આશીર્વાદ અને આનંદની પળો આપની સાથે માણવાની આતુરતા છે.
+      </p>
+
+      <div class="footer-invite-box">
+        <div style="font-size: 12px; color: var(--accent-gold); margin-bottom: 6px;">સ્નેહભર્યું આમંત્રણ</div>
+        <p style="font-size: 13.5px; line-height: 1.55;">
+          આપ સહપરિવાર પધારી<br />
+          અમને આશીર્વાદ આપશો.
+        </p>
+
+        <div class="footer-host-gu" id="hostNameGu">જીતેન્દ્રકુમાર રમણિકલાલ સોની પરિવાર</div>
+
+        <div class="footer-event-line">જાનવી &amp; કૌશિક</div>
+        <div class="footer-event-line" id="footerDateTime">૧૭ જાન્યુઆરી ૨૦૨૭ • સવારે ૯:૦૦ વાગ્યે થી</div>
+      </div>
+
+      <div class="rsvp-box">
+        <label class="rsvp-label" for="rsvpGuestName">તમારું નામ</label>
+        <div class="rsvp-row">
+          <input type="text" id="rsvpGuestName" class="rsvp-input" maxlength="80" autocomplete="name" placeholder="દા.ત. રાજેશભાઈ અને પરિવાર" />
+        </div>
+        <div class="rsvp-error" id="rsvpNameError" hidden>કૃપા કરીને તમારું નામ લખો</div>
+        <label class="rsvp-label">કેટલા સભ્યો આવશે?</label>
+        <div class="rsvp-row" style="margin-bottom: 0; justify-content: space-between;">
+          <span style="font-size: 13px; color: rgba(255,255,255,0.9);">સભ્યો:</span>
+          <div class="guest-count-stepper">
+            <button type="button" class="step-btn" id="decGuestBtn" aria-label="Decrease guests">−</button>
+            <span class="step-val" id="guestCountDisplay">2</span>
+            <button type="button" class="step-btn" id="incGuestBtn" aria-label="Increase guests">+</button>
+          </div>
+        </div>
+        <div class="rsvp-preview-line" id="rsvpLivePreview">
+          સીમંત સંસ્કાર વિધિ — જાનવી &amp; કૌશિક ના પ્રસંગમાં અમે 2 સભ્યો આવશું 🙏
+        </div>
+      </div>
+
+      <div class="footer-btn-row">
+        <a class="btn-gold" id="whatsappRsvpBtn" href="https://wa.me/?text=%E0%AA%B8%E0%AB%80%E0%AA%AE%E0%AA%82%E0%AA%A4%20%E0%AA%B8%E0%AA%82%E0%AA%B8%E0%AB%8D%E0%AA%95%E0%AA%BE%E0%AA%B0%20%E0%AA%B5%E0%AA%BF%E0%AA%A7%E0%AA%BF%20%E2%80%94%20%E0%AA%9C%E0%AA%BE%E0%AA%A8%E0%AA%B5%E0%AA%AC%E0%AA%BE%E0%AA%A8%E0%AA%82%20%26%20%E0%AA%95%E0%AB%8C%E0%AA%B6%E0%AA%BF%E0%AA%95%20%E0%AA%A8%E0%AA%BE%20%E0%AA%AA%E0%AB%8D%E0%AA%B0%E0%AA%B8%E0%AA%82%E0%AA%97%E0%AA%AE%E0%AA%BE%E0%AA%82%20%E0%AA%85%E0%AA%AE%E0%AA%B8%E0%AB%87%20%E0%AA%86%E0%AA%B5%E0%AA%B6%E0%AB%81%E0%AA%82%20%F0%9F%99%8F" target="_blank" rel="noopener noreferrer">
+          WhatsApp પર જવાબ આપો
+        </a>
+        <a class="btn-ghost-light" href="#top">
+          ફરીથી જુઓ ↑
+        </a>
+      </div>
+
+      <div class="footer-bottom-note">
+        પ્રેમ અને આશીર્વાદ સાથે • આપનું હાર્દિક સ્વાગત છે
+      </div>
+    </footer>
+  </div>
+
+  <!-- Music Toggle Button -->
+  <button class="music-fab" id="musicBtn" type="button" title="Toggle Chime Music">♫</button>
+
+  <!-- Editor Modal -->
+  <div class="modal-backdrop" id="editorModal">
+    <div class="modal-card">
+      <div class="modal-title">Edit Invitation Details</div>
+      <div class="field-group">
+        <label>WhatsApp RSVP Number (with country code, e.g. 17055551234)</label>
+        <input type="text" id="inputWaNumber" placeholder="Optional" />
+      </div>
+      <div class="field-group">
+        <label>Venue Address</label>
+        <input type="text" id="inputAddress" value="7 Craig St, Copper Cliff, ON P0M 1N0" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-outline-purple" type="button" id="closeEditorBtn">Cancel</button>
+        <button class="btn-primary-purple" type="button" id="saveEditorBtn">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Calendar (.ics) download
+    document.getElementById('calendarBtn').addEventListener('click', function () {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Simant Sanskar Vidhi//EN',
+        'BEGIN:VEVENT',
+        'DTSTART:20270117T090000',
+        'DTEND:20270117T130000',
+        'SUMMARY:Simant Sanskar Vidhi - Janvi & Kaushik',
+        'DESCRIPTION:Baby Shower Ceremony (Simant Sanskar Vidhi) for Janvi & Kaushik hosted by Jitendrakumar Ramniklal Soni Family.',
+        'LOCATION:Royal Club Event Hall, 7 Craig St, Copper Cliff, ON P0M 1N0',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Simant-Sanskar-Vidhi.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // Krishna Flute + "Krishna Krishna Krishna" Music
+    // Upload your audio file (for example 'krishna-flute.mp3') to your GitHub repo and set CUSTOM_SONG_URL = 'krishna-flute.mp3';
+    // or paste a direct audio link below so guests hear your exact attached track when tapping the music button.
+    const CUSTOM_SONG_URL = 'little_krishna.mp3';
+    let customAudioEl = null;
+    let audioCtx = null;
+    let fluteTimer = null;
+    let droneOsc = null;
+    let droneGain = null;
+    let isPlaying = false;
+    const musicBtn = document.getElementById('musicBtn');
+    musicBtn.title = 'Play / Pause Krishna Flute Music';
+
+    // Instrumental bansuri melody phrased to "Krishnaya Vasudevaya Haraye Paramatmane / Pranatah Kleshanashaya Govindaya Namo Namah"
+    const flutePhrase = [
+      // "Krish-na-ya"
+      { freq: 587.33, dur: 0.55, gap: 580 },  // D5
+      { freq: 659.25, dur: 0.55, gap: 580 },  // E5
+      { freq: 739.99, dur: 0.75, gap: 820 },  // F#5
+      // "Va-su-de-va-ya"
+      { freq: 739.99, dur: 0.45, gap: 470 },  // F#5
+      { freq: 880.00, dur: 0.45, gap: 470 },  // A5
+      { freq: 987.77, dur: 0.55, gap: 580 },  // B5
+      { freq: 880.00, dur: 0.50, gap: 540 },  // A5
+      { freq: 739.99, dur: 0.85, gap: 950 },  // F#5
+      // "Ha-ra-ye Pa-ra-mat-ma-ne"
+      { freq: 659.25, dur: 0.45, gap: 470 },  // E5
+      { freq: 739.99, dur: 0.45, gap: 470 },  // F#5
+      { freq: 659.25, dur: 0.65, gap: 700 },  // E5
+      { freq: 587.33, dur: 0.45, gap: 470 },  // D5
+      { freq: 659.25, dur: 0.45, gap: 470 },  // E5
+      { freq: 739.99, dur: 0.50, gap: 540 },  // F#5
+      { freq: 659.25, dur: 0.50, gap: 540 },  // E5
+      { freq: 587.33, dur: 1.00, gap: 1180 }, // D5
+      // "Pra-na-tah Kle-sha-na-sha-ya"
+      { freq: 739.99, dur: 0.45, gap: 470 },  // F#5
+      { freq: 880.00, dur: 0.45, gap: 470 },  // A5
+      { freq: 987.77, dur: 0.65, gap: 700 },  // B5
+      { freq: 1174.66, dur: 0.50, gap: 540 }, // D6
+      { freq: 987.77, dur: 0.45, gap: 470 },  // B5
+      { freq: 880.00, dur: 0.50, gap: 540 },  // A5
+      { freq: 739.99, dur: 0.50, gap: 540 },  // F#5
+      { freq: 880.00, dur: 0.90, gap: 1020 }, // A5
+      // "Go-vin-da-ya Na-mo Na-mah"
+      { freq: 739.99, dur: 0.50, gap: 540 },  // F#5
+      { freq: 659.25, dur: 0.50, gap: 540 },  // E5
+      { freq: 739.99, dur: 0.75, gap: 820 },  // F#5
+      { freq: 659.25, dur: 0.50, gap: 540 },  // E5
+      { freq: 587.33, dur: 0.50, gap: 540 },  // D5
+      { freq: 659.25, dur: 0.55, gap: 600 },  // E5
+      { freq: 587.33, dur: 1.35, gap: 1650 }  // D5 gentle pause before repeat
+    ];
+
+    function startTanpuraDrone() {
+      if (!audioCtx || droneOsc) return;
+      droneOsc = audioCtx.createOscillator();
+      droneGain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+      droneOsc.type = 'sawtooth';
+      droneOsc.frequency.setValueAtTime(146.83, audioCtx.currentTime); // D3 soft drone
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(320, audioCtx.currentTime);
+      droneGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      droneGain.gain.exponentialRampToValueAtTime(0.014, audioCtx.currentTime + 0.6);
+      droneOsc.connect(filter);
+      filter.connect(droneGain);
+      droneGain.connect(audioCtx.destination);
+      droneOsc.start();
+    }
+
+    function stopTanpuraDrone() {
+      if (droneOsc && droneGain && audioCtx) {
+        try {
+          droneGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.08);
+          const oldOsc = droneOsc;
+          setTimeout(() => { try { oldOsc.stop(); oldOsc.disconnect(); } catch (e) {} }, 250);
+        } catch (e) {}
+      }
+      droneOsc = null;
+      droneGain = null;
+    }
+
+    function playFluteNote(freq, dur) {
+      if (!audioCtx || !isPlaying) return;
+      const now = audioCtx.currentTime;
+
+      // Primary flute tone (triangle + soft sine blend through lowpass filter)
+      const oscMain = audioCtx.createOscillator();
+      const oscAir = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const env = audioCtx.createGain();
+
+      // Gentle vibrato LFO that blooms after initial breath attack
+      const lfo = audioCtx.createOscillator();
+      const lfoGain = audioCtx.createGain();
+      lfo.frequency.setValueAtTime(5.0, now);
+      lfoGain.gain.setValueAtTime(0.5, now);
+      lfoGain.gain.linearRampToValueAtTime(4.2, now + Math.min(0.45, dur * 0.6));
+      lfo.connect(lfoGain);
+      lfoGain.connect(oscMain.frequency);
+
+      oscMain.type = 'triangle';
+      oscMain.frequency.setValueAtTime(freq * 0.982, now);
+      oscMain.frequency.exponentialRampToValueAtTime(freq, now + 0.11);
+
+      oscAir.type = 'sine';
+      oscAir.frequency.setValueAtTime(freq * 2, now);
+
+      const airGain = audioCtx.createGain();
+      airGain.gain.setValueAtTime(0.011, now);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1550, now);
+      filter.Q.setValueAtTime(1.3, now);
+
+      env.gain.setValueAtTime(0.0008, now);
+      env.gain.linearRampToValueAtTime(0.088, now + 0.12);
+      env.gain.setValueAtTime(0.072, now + Math.max(0.15, dur - 0.18));
+      env.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+
+      oscMain.connect(filter);
+      oscAir.connect(airGain);
+      airGain.connect(filter);
+      filter.connect(env);
+      env.connect(audioCtx.destination);
+
+      lfo.start(now);
+      oscMain.start(now);
+      oscAir.start(now);
+
+      const stopAt = now + dur + 0.05;
+      lfo.stop(stopAt);
+      oscMain.stop(stopAt);
+      oscAir.stop(stopAt);
+    }
+
+    function scheduleNextFluteStep(stepIndex) {
+      if (!isPlaying) return;
+      const item = flutePhrase[stepIndex % flutePhrase.length];
+      playFluteNote(item.freq, item.dur);
+      fluteTimer = setTimeout(() => {
+        scheduleNextFluteStep(stepIndex + 1);
+      }, item.gap);
+    }
+
+    function getCustomAudio() {
+      if (!customAudioEl) {
+        customAudioEl = new Audio(CUSTOM_SONG_URL);
+        customAudioEl.loop = true;
+        customAudioEl.preload = 'auto';
+      }
+      return customAudioEl;
+    }
+
+    function playCustomSong() {
+      return getCustomAudio().play().then(() => {
+        isPlaying = true;
+        musicBtn.classList.add('playing');
+      });
+    }
+
+    // Welcome screen: browsers only allow sound after the guest taps, so the
+    // "Open Invitation" tap starts little_krishna.mp3 and reveals the invitation.
+    const welcomeSplash = document.getElementById('welcomeSplash');
+    function openInvitation() {
+      if (welcomeSplash.classList.contains('hide')) return;
+      if (CUSTOM_SONG_URL && !isPlaying) playCustomSong().catch(() => {});
+      welcomeSplash.classList.add('hide');
+      document.body.classList.remove('splash-open');
+      setTimeout(() => welcomeSplash.remove(), 800);
+    }
+    welcomeSplash.addEventListener('click', openInvitation);
+    welcomeSplash.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openInvitation(); }
+    });
+    // If this browser does allow autoplay, skip the welcome screen and just play.
+    if (CUSTOM_SONG_URL) {
+      playCustomSong().then(openInvitation).catch(() => {});
+    }
+
+    musicBtn.addEventListener('click', function () {
+      if (CUSTOM_SONG_URL) {
+        if (!isPlaying) {
+          playCustomSong().catch(() => {});
+        } else {
+          customAudioEl.pause();
+          isPlaying = false;
+          musicBtn.classList.remove('playing');
+        }
+        return;
+      }
+
+      if (!isPlaying) {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        isPlaying = true;
+        musicBtn.classList.add('playing');
+        startTanpuraDrone();
+        scheduleNextFluteStep(0);
+      } else {
+        isPlaying = false;
+        musicBtn.classList.remove('playing');
+        if (fluteTimer) {
+          clearTimeout(fluteTimer);
+          fluteTimer = null;
+        }
+        stopTanpuraDrone();
+      }
+    });
+
+    // Guest count & WhatsApp RSVP builder
+    // ---- RSVP SETTINGS (fill these in) ----
+    // 1. Your WhatsApp number with country code, digits only (e.g. '17055551234'),
+    //    so every guest's reply comes straight to you. Leave '' to let guests pick the contact.
+    const HOST_WHATSAPP_NUMBER = '';
+    // 2. Your Google Sheet link (the Apps Script "Web app" URL, see RSVP-SETUP.md).
+    //    Every RSVP (name + number of guests) is then saved to the sheet automatically.
+    const RSVP_SHEET_URL = '';
+
+    const PAGE_LANG = 'gu';
+    let guestCount = 2;
+    let configuredWaNumber = HOST_WHATSAPP_NUMBER.replace(/[^0-9]/g, '');
+    const guestDisplay = document.getElementById('guestCountDisplay');
+    const guestNameInput = document.getElementById('rsvpGuestName');
+    const rsvpLivePreview = document.getElementById('rsvpLivePreview');
+    const rsvpNameError = document.getElementById('rsvpNameError');
+
+    function buildRsvpText(nameVal) {
+      const namePart = nameVal ? ` (${nameVal})` : '';
+      const guestWordEn = guestCount === 1 ? '1 Guest' : `${guestCount} Guests`;
+      if (PAGE_LANG === 'en') {
+        return `Simant Sanskar Vidhi — Janvi & Kaushik: ${nameVal ? nameVal + ' — ' : ''}we will attend, ${guestWordEn} 🙏`;
+      }
+      if (PAGE_LANG === 'gu') {
+        return `સીમંત સંસ્કાર વિધિ — જાનવી & કૌશિક${namePart} ના પ્રસંગમાં અમે ${guestCount} સભ્યો આવશું 🙏`;
+      }
+      return `સીમંત સંસ્કાર વિધિ — જાનવી & કૌશિક${namePart} ના પ્રસંગમાં અમે ${guestCount} સભ્યો (${guestWordEn}) આવશું 🙏`;
+    }
+
+    // Saves one row (time, name, guests, version) to the Google Sheet.
+    function saveRsvpToSheet(nameVal) {
+      if (!RSVP_SHEET_URL) return;
+      const payload = JSON.stringify({ name: nameVal, guests: guestCount, lang: PAGE_LANG });
+      try {
+        const blob = new Blob([payload], { type: 'text/plain;charset=utf-8' });
+        if (navigator.sendBeacon && navigator.sendBeacon(RSVP_SHEET_URL, blob)) return;
+      } catch (err) {}
+      fetch(RSVP_SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: payload
+      }).catch(() => {});
+    }
+
+    function updateWhatsappRsvpLink() {
+      const nameVal = guestNameInput.value.trim();
+      const text = buildRsvpText(nameVal);
+      rsvpLivePreview.textContent = text;
+      const encodedMsg = encodeURIComponent(text);
+      document.getElementById('whatsappRsvpBtn').href = configuredWaNumber
+        ? `https://wa.me/${configuredWaNumber}?text=${encodedMsg}`
+        : `https://wa.me/?text=${encodedMsg}`;
+    }
+
+    document.getElementById('decGuestBtn').addEventListener('click', () => {
+      if (guestCount > 1) {
+        guestCount -= 1;
+        guestDisplay.textContent = guestCount;
+        updateWhatsappRsvpLink();
+      }
+    });
+
+    document.getElementById('incGuestBtn').addEventListener('click', () => {
+      if (guestCount < 30) {
+        guestCount += 1;
+        guestDisplay.textContent = guestCount;
+        updateWhatsappRsvpLink();
+      }
+    });
+
+    guestNameInput.addEventListener('input', () => {
+      if (guestNameInput.value.trim()) {
+        guestNameInput.classList.remove('invalid');
+        rsvpNameError.hidden = true;
+      }
+      updateWhatsappRsvpLink();
+    });
+
+    // A name is needed so the reply can be tracked; then save it and open WhatsApp.
+    document.getElementById('whatsappRsvpBtn').addEventListener('click', (e) => {
+      const nameVal = guestNameInput.value.trim();
+      if (!nameVal) {
+        e.preventDefault();
+        guestNameInput.classList.add('invalid');
+        rsvpNameError.hidden = false;
+        guestNameInput.focus();
+        return;
+      }
+      saveRsvpToSheet(nameVal);
+    });
+    updateWhatsappRsvpLink();
+
+    // Quick Editor Modal
+    const modal = document.getElementById('editorModal');
+    document.getElementById('openEditorBtn').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('closeEditorBtn').addEventListener('click', () => modal.classList.remove('open'));
+    document.getElementById('saveEditorBtn').addEventListener('click', () => {
+      const addr = document.getElementById('inputAddress').value.trim();
+      configuredWaNumber = document.getElementById('inputWaNumber').value.trim().replace(/[^0-9]/g, '');
+      if (addr) {
+        document.getElementById('venueAddress').textContent = addr;
+        document.getElementById('mapBtn').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr);
+      }
+      updateWhatsappRsvpLink();
+      modal.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
