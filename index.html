@@ -1249,17 +1249,46 @@
       }, item.gap);
     }
 
+    function getCustomAudio() {
+      if (!customAudioEl) {
+        customAudioEl = new Audio(CUSTOM_SONG_URL);
+        customAudioEl.loop = true;
+        customAudioEl.preload = 'auto';
+      }
+      return customAudioEl;
+    }
+
+    function playCustomSong() {
+      return getCustomAudio().play().then(() => {
+        isPlaying = true;
+        musicBtn.classList.add('playing');
+      });
+    }
+
+    // Autoplay little_krishna.mp3 when the page opens.
+    // Browsers block sound until the visitor interacts, so if the first attempt is blocked,
+    // start the music on the visitor's first tap / click / key press anywhere on the page.
+    if (CUSTOM_SONG_URL) {
+      const unlockEvents = ['pointerdown', 'touchstart', 'keydown', 'click'];
+      const removeUnlockListeners = () => {
+        unlockEvents.forEach(evt => document.removeEventListener(evt, unlockAudio, true));
+      };
+      function unlockAudio(e) {
+        // Let the music button's own handler deal with taps on it (avoids play-then-pause).
+        if (isPlaying || (e && e.target && musicBtn.contains(e.target))) {
+          removeUnlockListeners();
+          return;
+        }
+        playCustomSong().then(removeUnlockListeners).catch(() => {});
+      }
+      unlockEvents.forEach(evt => document.addEventListener(evt, unlockAudio, true));
+      playCustomSong().then(removeUnlockListeners).catch(() => {});
+    }
+
     musicBtn.addEventListener('click', function () {
       if (CUSTOM_SONG_URL) {
-        if (!customAudioEl) {
-          customAudioEl = new Audio(CUSTOM_SONG_URL);
-          customAudioEl.loop = true;
-        }
         if (!isPlaying) {
-          customAudioEl.play().then(() => {
-            isPlaying = true;
-            musicBtn.classList.add('playing');
-          }).catch(() => {});
+          playCustomSong().catch(() => {});
         } else {
           customAudioEl.pause();
           isPlaying = false;
