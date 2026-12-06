@@ -1104,8 +1104,9 @@
       URL.revokeObjectURL(url);
     });
 
-    // Custom Song Support ("Nanha Mehman Ayega Ghar Mai Khusiya Layega")
-    // Paste your direct audio file URL or uploaded file name below, e.g. 'nanha-mehman.mp3' or 'https://example.com/song.mp3'
+    // Song: "Nanha Mehman Ayega Ghar Mai Khusiya Layega"
+    // Set CUSTOM_SONG_URL to your uploaded audio file name (e.g. 'nanha-mehman.mp3') or direct URL.
+    // Falls back to the built-in instrumental bansuri melody if left empty.
     const CUSTOM_SONG_URL = '';
     let customAudioEl = null;
     let audioCtx = null;
@@ -1114,7 +1115,7 @@
     let droneGain = null;
     let isPlaying = false;
     const musicBtn = document.getElementById('musicBtn');
-    musicBtn.title = 'Play / Pause Krishnaya Vasudevaya Flute';
+    musicBtn.title = 'Play / Pause — Nanha Mehman Ayega Ghar Mai Khusiya Layega';
 
     // Instrumental bansuri melody phrased to "Krishnaya Vasudevaya Haraye Paramatmane / Pranatah Kleshanashaya Govindaya Namo Namah"
     const flutePhrase = [
