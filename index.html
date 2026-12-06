@@ -571,6 +571,70 @@
       padding-top: 14px;
     }
 
+
+    .rsvp-box {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(240, 207, 133, 0.35);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .rsvp-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    .rsvp-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .rsvp-input {
+      flex: 1;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(240, 207, 133, 0.5);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--text-dark);
+      font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+    }
+
+    .guest-count-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(240, 207, 133, 0.5);
+    }
+
+    .step-btn {
+      width: 34px;
+      height: 36px;
+      border: none;
+      background: #efe4fc;
+      color: var(--royal-purple);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .step-val {
+      min-width: 34px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--text-dark);
+    }
+
     /* Floating Music Button */
     .music-fab {
       position: fixed;
@@ -944,6 +1008,22 @@
         <div class="footer-event-line" id="footerDateTime">૧૭ જાન્યુઆરી ૨૦૨૭ • સવારે ૯:૦૦ વાગ્યે થી</div>
       </div>
 
+      <div class="rsvp-box">
+        <label class="rsvp-label" for="rsvpGuestName">તમારું નામ • Your Name (Optional)</label>
+        <div class="rsvp-row">
+          <input type="text" id="rsvpGuestName" class="rsvp-input" placeholder="e.g. Rajeshbhai &amp; Family" />
+        </div>
+        <label class="rsvp-label">કેટલા સભ્યો આવશે? • How Many People Coming?</label>
+        <div class="rsvp-row" style="margin-bottom: 0; justify-content: space-between;">
+          <span style="font-size: 13px; color: rgba(255,255,255,0.9);">Total Guests / સભ્યો:</span>
+          <div class="guest-count-stepper">
+            <button type="button" class="step-btn" id="decGuestBtn" aria-label="Decrease guests">−</button>
+            <span class="step-val" id="guestCountDisplay">2</span>
+            <button type="button" class="step-btn" id="incGuestBtn" aria-label="Increase guests">+</button>
+          </div>
+        </div>
+      </div>
+
       <div class="footer-btn-row">
         <a class="btn-gold" id="whatsappRsvpBtn" href="https://wa.me/?text=%E0%AA%B8%E0%AB%80%E0%AA%AE%E0%AA%82%E0%AA%A4%20%E0%AA%B8%E0%AA%82%E0%AA%B8%E0%AB%8D%E0%AA%95%E0%AA%BE%E0%AA%B0%20%E0%AA%B5%E0%AA%BF%E0%AA%A7%E0%AA%BF%20%E2%80%94%20%E0%AA%9C%E0%AA%BE%E0%AA%A8%E0%AA%B5%E0%AA%AC%E0%AA%BE%E0%AA%A8%E0%AA%82%20%26%20%E0%AA%95%E0%AB%8C%E0%AA%B6%E0%AA%BF%E0%AA%95%20%E0%AA%A8%E0%AA%BE%20%E0%AA%AA%E0%AB%8D%E0%AA%B0%E0%AA%B8%E0%AA%82%E0%AA%97%E0%AA%AE%E0%AA%BE%E0%AA%82%20%E0%AA%85%E0%AA%AE%E0%AA%B8%E0%AB%87%20%E0%AA%86%E0%AA%B5%E0%AA%B6%E0%AB%81%E0%AA%82%20%F0%9F%99%8F" target="_blank" rel="noopener noreferrer">
           WhatsApp પર જવાબ આપો
@@ -1055,21 +1135,53 @@
       }
     });
 
+    // Guest count & WhatsApp RSVP builder
+    let guestCount = 2;
+    let configuredWaNumber = '';
+    const guestDisplay = document.getElementById('guestCountDisplay');
+    const guestNameInput = document.getElementById('rsvpGuestName');
+
+    function updateWhatsappRsvpLink() {
+      const nameVal = guestNameInput.value.trim();
+      const namePart = nameVal ? ` (${nameVal})` : '';
+      const text = `સીમંત સંસ્કાર વિધિ — જાનવી & કૌશિક${namePart} ના પ્રસંગમાં અમે ${guestCount} સભ્યો (Guests: ${guestCount}) આવશું 🙏`;
+      const encodedMsg = encodeURIComponent(text);
+      document.getElementById('whatsappRsvpBtn').href = configuredWaNumber
+        ? `https://wa.me/${configuredWaNumber}?text=${encodedMsg}`
+        : `https://wa.me/?text=${encodedMsg}`;
+    }
+
+    document.getElementById('decGuestBtn').addEventListener('click', () => {
+      if (guestCount > 1) {
+        guestCount -= 1;
+        guestDisplay.textContent = guestCount;
+        updateWhatsappRsvpLink();
+      }
+    });
+
+    document.getElementById('incGuestBtn').addEventListener('click', () => {
+      if (guestCount < 30) {
+        guestCount += 1;
+        guestDisplay.textContent = guestCount;
+        updateWhatsappRsvpLink();
+      }
+    });
+
+    guestNameInput.addEventListener('input', updateWhatsappRsvpLink);
+    updateWhatsappRsvpLink();
+
     // Quick Editor Modal
     const modal = document.getElementById('editorModal');
     document.getElementById('openEditorBtn').addEventListener('click', () => modal.classList.add('open'));
     document.getElementById('closeEditorBtn').addEventListener('click', () => modal.classList.remove('open'));
     document.getElementById('saveEditorBtn').addEventListener('click', () => {
       const addr = document.getElementById('inputAddress').value.trim();
-      const waNum = document.getElementById('inputWaNumber').value.trim().replace(/[^0-9]/g, '');
+      configuredWaNumber = document.getElementById('inputWaNumber').value.trim().replace(/[^0-9]/g, '');
       if (addr) {
         document.getElementById('venueAddress').textContent = addr;
         document.getElementById('mapBtn').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr);
       }
-      const msg = encodeURIComponent('સીમંત સંસ્કાર વિધિ — જાનવી & કૌશિક ના પ્રસંગમાં અમારી હાજરી રહેશે 🙏');
-      document.getElementById('whatsappRsvpBtn').href = waNum
-        ? `https://wa.me/${waNum}?text=${msg}`
-        : `https://wa.me/?text=${msg}`;
+      updateWhatsappRsvpLink();
       modal.classList.remove('open');
     });
   </script>
