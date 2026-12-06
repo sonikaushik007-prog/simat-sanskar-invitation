@@ -733,9 +733,79 @@
       justify-content: flex-end;
       margin-top: 14px;
     }
+
+    /* Welcome screen: the guest's tap on it starts the music */
+    body.splash-open { overflow: hidden; }
+    .welcome-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      text-align: center;
+      color: #ffffff;
+      cursor: pointer;
+      background: radial-gradient(circle at 50% 35%, var(--royal-purple) 0%, var(--royal-purple-dark) 55%, var(--royal-purple-deep) 100%);
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+    .welcome-splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .welcome-splash .splash-invocation {
+      color: var(--accent-gold);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .welcome-splash .splash-title {
+      font-size: clamp(1.9rem, 7vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 4px 0 0;
+    }
+    .welcome-splash .splash-names {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--bg-lavender-mid);
+    }
+    .welcome-splash .splash-open-btn {
+      margin-top: 22px;
+      padding: 14px 34px;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent-gold);
+      color: var(--royal-purple-deep);
+      font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(240, 207, 133, 0.35);
+      animation: splashPulse 1.8s ease-in-out infinite;
+    }
+    .welcome-splash .splash-hint {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      color: var(--bg-lavender-mid);
+      opacity: 0.85;
+    }
+    @keyframes splashPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
   </style>
 </head>
-<body>
+<body class="splash-open">
+  <div class="welcome-splash" id="welcomeSplash" role="button" tabindex="0" aria-label="Open invitation">
+    <div class="splash-invocation">|| શ્રી ગણેશાય નમઃ ||</div>
+    <h1 class="splash-title">સીમંત સંસ્કાર વિધિ</h1>
+    <div class="splash-names">Janvi &amp; Kaushik</div>
+    <button class="splash-open-btn" type="button">આમંત્રણ ખોલો · Open Invitation</button>
+    <div class="splash-hint">🎵 with music</div>
+  </div>
+
   <button class="edit-fab" id="openEditorBtn" title="Edit Details">✏️</button>
 
   <div class="invitation-shell" id="top">
@@ -1265,24 +1335,23 @@
       });
     }
 
-    // Autoplay little_krishna.mp3 when the page opens.
-    // Browsers block sound until the visitor interacts, so if the first attempt is blocked,
-    // start the music on the visitor's first tap / click / key press anywhere on the page.
+    // Welcome screen: browsers only allow sound after the guest taps, so the
+    // "Open Invitation" tap starts little_krishna.mp3 and reveals the invitation.
+    const welcomeSplash = document.getElementById('welcomeSplash');
+    function openInvitation() {
+      if (welcomeSplash.classList.contains('hide')) return;
+      if (CUSTOM_SONG_URL && !isPlaying) playCustomSong().catch(() => {});
+      welcomeSplash.classList.add('hide');
+      document.body.classList.remove('splash-open');
+      setTimeout(() => welcomeSplash.remove(), 800);
+    }
+    welcomeSplash.addEventListener('click', openInvitation);
+    welcomeSplash.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openInvitation(); }
+    });
+    // If this browser does allow autoplay, skip the welcome screen and just play.
     if (CUSTOM_SONG_URL) {
-      const unlockEvents = ['pointerdown', 'touchstart', 'keydown', 'click'];
-      const removeUnlockListeners = () => {
-        unlockEvents.forEach(evt => document.removeEventListener(evt, unlockAudio, true));
-      };
-      function unlockAudio(e) {
-        // Let the music button's own handler deal with taps on it (avoids play-then-pause).
-        if (isPlaying || (e && e.target && musicBtn.contains(e.target))) {
-          removeUnlockListeners();
-          return;
-        }
-        playCustomSong().then(removeUnlockListeners).catch(() => {});
-      }
-      unlockEvents.forEach(evt => document.addEventListener(evt, unlockAudio, true));
-      playCustomSong().then(removeUnlockListeners).catch(() => {});
+      playCustomSong().then(openInvitation).catch(() => {});
     }
 
     musicBtn.addEventListener('click', function () {
