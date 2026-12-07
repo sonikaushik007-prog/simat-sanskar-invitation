@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>સીમંત સંસ્કાર વિધિ — જાનવી &amp; કૌશિક | Simant Sanskar Vidhi</title>
+  <title>સીમંત સંસ્કાર વિધિ — જાનવી &amp; કૌશિક | Simant Sanskar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -93,6 +93,7 @@
 
     .invocation-top {
       font-size: 13px;
+      white-space: nowrap; /* keep the three names on one line; script shrinks text to fit */
       font-weight: 700;
       color: var(--royal-purple);
       letter-spacing: 0.3px;
@@ -814,7 +815,7 @@
       <div class="pitrukrupa-badge">પિતૃકૃપા • PITRUKRUPA</div>
 
       <h1 class="main-title-gu">સીમંત સંસ્કાર વિધિ</h1>
-      <div class="main-title-en">Baby Shower Ceremony</div>
+      <div class="main-title-en">Baby Shower</div>
 
       <p class="hero-subtext">
         નાનકડા મહેમાનના આગમનની ખુશીમાં આપ સહપરિવારને સ્નેહભર્યું આમંત્રણ પાઠવીએ છીએ.
@@ -1139,12 +1140,12 @@
       const icsContent = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//Simant Sanskar Vidhi//EN',
+        'PRODID:-//Simant Sanskar//EN',
         'BEGIN:VEVENT',
         'DTSTART:20270117T090000',
         'DTEND:20270117T130000',
-        'SUMMARY:Simant Sanskar Vidhi - Janvi & Kaushik',
-        'DESCRIPTION:Baby Shower Ceremony (Simant Sanskar Vidhi) for Janvi & Kaushik hosted by Jitendrakumar Ramniklal Soni Family.',
+        'SUMMARY:Simant Sanskar - Janvi & Kaushik',
+        'DESCRIPTION:Baby Shower (Simant Sanskar) for Janvi & Kaushik hosted by Jitendrakumar Ramniklal Soni Family.',
         'LOCATION:Royal Club Event Hall, 7 Craig St, Copper Cliff, ON P0M 1N0',
         'END:VEVENT',
         'END:VCALENDAR'
@@ -1154,7 +1155,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'Simant-Sanskar-Vidhi.ics';
+      a.download = 'Simant-Sanskar.ics';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1394,7 +1395,7 @@
       const namePart = nameVal ? ` (${nameVal})` : '';
       const guestWordEn = guestCount === 1 ? '1 Guest' : `${guestCount} Guests`;
       if (PAGE_LANG === 'en') {
-        return `Simant Sanskar Vidhi — Janvi & Kaushik: ${nameVal ? nameVal + ' — ' : ''}we will attend, ${guestWordEn} 🙏`;
+        return `Simant Sanskar — Janvi & Kaushik: ${nameVal ? nameVal + ' — ' : ''}we will attend, ${guestWordEn} 🙏`;
       }
       if (PAGE_LANG === 'gu') {
         return `સીમંત સંસ્કાર વિધિ — જાનવી & કૌશિક${namePart} ના પ્રસંગમાં અમે ${guestCount} સભ્યો આવશું 🙏`;
@@ -1466,6 +1467,27 @@
       saveRsvpToSheet(nameVal);
     });
     updateWhatsappRsvpLink();
+
+    // Keep the invocation (three names) on one line: shrink its text until it fits the screen.
+    function fitInvocationLine() {
+      const el = document.querySelector('.invocation-top');
+      if (!el) return;
+      el.style.fontSize = '';
+      el.style.letterSpacing = '';
+      el.style.wordSpacing = '';
+      if (el.scrollWidth > el.clientWidth) {
+        el.style.letterSpacing = '0';
+        el.style.wordSpacing = '-1px';
+      }
+      let size = parseFloat(getComputedStyle(el).fontSize);
+      while (el.scrollWidth > el.clientWidth && size > 7) {
+        size -= 0.25;
+        el.style.fontSize = size + 'px';
+      }
+    }
+    fitInvocationLine();
+    window.addEventListener('resize', fitInvocationLine);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitInvocationLine);
 
     // Quick Editor Modal
     const modal = document.getElementById('editorModal');
