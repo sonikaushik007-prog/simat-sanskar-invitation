@@ -1291,6 +1291,8 @@
         customAudioEl = new Audio(CUSTOM_SONG_URL);
         customAudioEl.loop = true;
         customAudioEl.preload = 'auto';
+        // The song file is at 50%; this makes it 45% on laptops and Android (iPhones ignore it and play 50%).
+        customAudioEl.volume = 0.9;
       }
       return customAudioEl;
     }
