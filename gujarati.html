@@ -3,6 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Link preview card shown when the link is shared on WhatsApp and other apps -->
+  <meta name="description" content="રવિવાર, ૧૭ જાન્યુઆરી ૨૦૨૭ • સવારે ૯:૦૦ વાગ્યે થી • રોયલ ક્લબ ઇવેન્ટ હોલ. આપ સહપરિવાર પધારશો." />
+  <meta name="theme-color" content="#4b2574" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sonikaushik007-prog.github.io/simat-sanskar-invitation/gujarati.html" />
+  <meta property="og:title" content="સીમંત સંસ્કાર — જાનવી &amp; કૌશિક" />
+  <meta property="og:description" content="રવિવાર, ૧૭ જાન્યુઆરી ૨૦૨૭ • સવારે ૯:૦૦ વાગ્યે થી • રોયલ ક્લબ ઇવેન્ટ હોલ. આપ સહપરિવાર પધારશો." />
+  <meta property="og:image" content="https://sonikaushik007-prog.github.io/simat-sanskar-invitation/share-preview-gu.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <title>સીમંત સંસ્કાર — જાનવી &amp; કૌશિક</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -49,32 +61,6 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
       overflow-x: hidden;
       position: relative;
-    }
-
-    /* Top Edit Trigger */
-    .edit-fab {
-      position: fixed;
-      top: 14px;
-      left: 14px;
-      z-index: 60;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid rgba(75, 37, 116, 0.22);
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--royal-purple);
-      font-size: 15px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 14px rgba(34, 22, 51, 0.14);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .edit-fab:hover {
-      transform: scale(1.06);
-      background: #ffffff;
     }
 
     /* Hero Section */
@@ -660,67 +646,15 @@
       color: var(--royal-purple-deep);
     }
 
-    /* Customizer Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 9, 34, 0.65);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
+    /* Sections fade in gently as they scroll into view */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      background: #ffffff;
-      width: 100%;
-      max-width: 440px;
-      max-height: 86vh;
-      overflow-y: auto;
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-    }
-
-    .modal-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--royal-purple);
-      margin-bottom: 12px;
-    }
-
-    .field-group {
-      margin-bottom: 12px;
-      text-align: left;
-    }
-
-    .field-group label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-dark);
-      margin-bottom: 4px;
-    }
-
-    .field-group input {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid #cbb6e8;
-      border-radius: 10px;
-      font-size: 13.5px;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: flex-end;
-      margin-top: 14px;
-    }
+    /* Even line lengths, no single word left alone on a line */
+    .main-title-gu, .section-heading-gu, .footer-heading-gu { text-wrap: balance; }
+    .hero-subtext, .section-desc-gu, .footer-sub-gu, .welcome-note-gu { text-wrap: pretty; }
+    .date-pill { line-height: 1.45; text-align: center; }
 
     /* RSVP name check */
     .rsvp-input.invalid { border-color: #ff8a8a; box-shadow: 0 0 0 2px rgba(255, 138, 138, 0.45); }
@@ -791,8 +725,6 @@
     <button class="splash-open-btn" type="button">આમંત્રણ ખોલો</button>
   </div>
 
-  <button class="edit-fab" id="openEditorBtn" title="Edit Details">✏️</button>
-
   <div class="invitation-shell" id="top">
     <!-- HERO SECTION -->
     <header class="hero-section">
@@ -822,7 +754,7 @@
 
       <div class="date-pill">
         <span>✦</span>
-        <span id="heroDatePill">રવિવાર, ૧૭ જાન્યુઆરી ૨૦૨૭ • સવારે ૯:૦૦ વાગ્યે થી</span>
+        <span id="heroDatePill">રવિવાર, ૧૭ જાન્યુઆરી ૨૦૨૭<br />સવારે ૯:૦૦ વાગ્યે થી</span>
         <span>✦</span>
       </div>
 
@@ -1095,25 +1027,6 @@
   <!-- Music Toggle Button -->
   <button class="music-fab" id="musicBtn" type="button" title="Toggle Chime Music">♫</button>
 
-  <!-- Editor Modal -->
-  <div class="modal-backdrop" id="editorModal">
-    <div class="modal-card">
-      <div class="modal-title">Edit Invitation Details</div>
-      <div class="field-group">
-        <label>WhatsApp RSVP Number (with country code, e.g. 17055551234)</label>
-        <input type="text" id="inputWaNumber" placeholder="Optional" />
-      </div>
-      <div class="field-group">
-        <label>Venue Address</label>
-        <input type="text" id="inputAddress" value="7 Craig St, Copper Cliff, ON P0M 1N0" />
-      </div>
-      <div class="modal-actions">
-        <button class="btn-outline-purple" type="button" id="closeEditorBtn">Cancel</button>
-        <button class="btn-primary-purple" type="button" id="saveEditorBtn">Apply</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     // Calendar (.ics) download
     document.getElementById('calendarBtn').addEventListener('click', function () {
@@ -1313,6 +1226,7 @@
       if (CUSTOM_SONG_URL && !isPlaying) playCustomSong().catch(() => {});
       welcomeSplash.classList.add('hide');
       document.body.classList.remove('splash-open');
+      document.dispatchEvent(new Event('invitationopened'));
       setTimeout(() => welcomeSplash.remove(), 800);
     }
     welcomeSplash.addEventListener('click', openInvitation);
@@ -1469,20 +1383,37 @@
     window.addEventListener('resize', fitInvocationLine);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitInvocationLine);
 
-    // Quick Editor Modal
-    const modal = document.getElementById('editorModal');
-    document.getElementById('openEditorBtn').addEventListener('click', () => modal.classList.add('open'));
-    document.getElementById('closeEditorBtn').addEventListener('click', () => modal.classList.remove('open'));
-    document.getElementById('saveEditorBtn').addEventListener('click', () => {
-      const addr = document.getElementById('inputAddress').value.trim();
-      configuredWaNumber = document.getElementById('inputWaNumber').value.trim().replace(/[^0-9]/g, '');
-      if (addr) {
-        document.getElementById('venueAddress').textContent = addr;
-        document.getElementById('mapBtn').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr);
-      }
-      updateWhatsappRsvpLink();
-      modal.classList.remove('open');
+    // Keep the last two words of headings and paragraphs together, so no word sits alone on a line.
+    document.querySelectorAll('.section-heading-gu, .section-desc-gu, .hero-subtext, .footer-heading-gu, .footer-sub-gu, .welcome-note-gu').forEach((el) => {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let last = null;
+      while (walker.nextNode()) if (walker.currentNode.nodeValue.trim()) last = walker.currentNode;
+      if (!last) return;
+      const text = last.nodeValue.replace(/\s+$/, '');
+      const i = text.lastIndexOf(' ');
+      if (i > 0) last.nodeValue = text.slice(0, i) + '\u00A0' + text.slice(i + 1) + last.nodeValue.slice(text.length);
     });
+
+    // Sections fade in gently as they scroll into view (starts once the invitation is opened).
+    (function () {
+      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const items = document.querySelectorAll('.hero-section > *:not(.bunting-wrap), .section-block > *:not(.blessing-card), .blessing-card > *, .royal-footer > *');
+      items.forEach((el) => el.classList.add('reveal'));
+      const observer = new IntersectionObserver((entries) => {
+        let delay = 0;
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.style.transitionDelay = delay + 'ms';
+          delay = Math.min(delay + 90, 450);
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.1 });
+      const start = () => setTimeout(() => items.forEach((el) => observer.observe(el)), 200);
+      const splash = document.getElementById('welcomeSplash');
+      if (!splash || splash.classList.contains('hide')) start();
+      else document.addEventListener('invitationopened', start, { once: true });
+    })();
   </script>
 </body>
 </html>
