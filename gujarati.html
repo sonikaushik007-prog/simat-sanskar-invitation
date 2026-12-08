@@ -657,6 +657,7 @@
     .date-pill { line-height: 1.45; text-align: center; }
 
     /* RSVP name check */
+    .rsvp-hint { font-size: 11.5px; color: rgba(255, 255, 255, 0.75); margin: -2px 0 8px; }
     .rsvp-input.invalid { border-color: #ff8a8a; box-shadow: 0 0 0 2px rgba(255, 138, 138, 0.45); }
     .rsvp-error { font-size: 12px; font-weight: 600; color: #ffd0d0; margin: -4px 0 10px; }
 
@@ -996,6 +997,7 @@
         </div>
         <div class="rsvp-error" id="rsvpNameError" hidden>કૃપા કરીને તમારું નામ લખો</div>
         <label class="rsvp-label">કેટલા સભ્યો આવશે?</label>
+        <div class="rsvp-hint">ન આવી શકો તો 0 પસંદ કરો</div>
         <div class="rsvp-row" style="margin-bottom: 0; justify-content: space-between;">
           <span style="font-size: 13px; color: rgba(255,255,255,0.9);">સભ્યો:</span>
           <div class="guest-count-stepper">
@@ -1287,6 +1289,11 @@
 
     function buildRsvpText(nameVal) {
       const namePart = nameVal ? ` (${nameVal})` : '';
+      if (guestCount === 0) {
+        if (PAGE_LANG === 'en') return `Simant Sanskar — Janvi & Kaushik: ${nameVal ? nameVal + ' — ' : ''}sorry, we won't be able to attend. Best wishes 🙏`;
+        if (PAGE_LANG === 'gu') return `સીમંત સંસ્કાર — જાનવી & કૌશિક${namePart} ના પ્રસંગમાં અમે આવી શકીએ તેમ નથી, હાર્દિક શુભેચ્છાઓ 🙏`;
+        return `સીમંત સંસ્કાર — જાનવી & કૌશિક${namePart} ના પ્રસંગમાં અમે આવી શકીએ તેમ નથી, હાર્દિક શુભેચ્છાઓ (Sorry, we won't be able to attend) 🙏`;
+      }
       const guestWordEn = guestCount === 1 ? '1 Guest' : `${guestCount} Guests`;
       if (PAGE_LANG === 'en') {
         return `Simant Sanskar — Janvi & Kaushik: ${nameVal ? nameVal + ' — ' : ''}we will attend, ${guestWordEn} 🙏`;
@@ -1325,7 +1332,7 @@
     }
 
     document.getElementById('decGuestBtn').addEventListener('click', () => {
-      if (guestCount > 1) {
+      if (guestCount > 0) {
         guestCount -= 1;
         guestDisplay.textContent = guestCount;
         updateWhatsappRsvpLink();

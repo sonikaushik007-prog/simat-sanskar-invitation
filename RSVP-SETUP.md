@@ -25,7 +25,8 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     const data = JSON.parse(e.postData.contents);
-    const guests = Math.max(1, Math.min(30, parseInt(data.guests, 10) || 1));
+    const count = parseInt(data.guests, 10);
+    const guests = Number.isFinite(count) ? Math.max(0, Math.min(30, count)) : 1; // 0 = not attending
     getSheet_().appendRow([new Date(), clean_(data.name), guests, clean_(data.lang)]);
     return ContentService.createTextOutput('ok');
   } finally {
